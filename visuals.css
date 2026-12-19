@@ -1745,14 +1745,29 @@ html.dark-mode .muscle-img-col {
   color: #FFFFFF;
 }
 
-/* Desktop Toolbar Auto-Shrink on Scroll (keeps top bar unobtrusive) */
+/* Desktop Toolbar Auto-Shrink on Scroll (smooth & jitter-free) */
+.app-toolbar {
+  overflow-anchor: none;
+}
 @media (min-width: 761px) {
+  .app-toolbar .species-filter-row {
+    max-height: 80px;
+    opacity: 1;
+    overflow: hidden;
+    transition: max-height 0.2s ease, opacity 0.16s ease, margin 0.2s ease, padding 0.2s ease;
+  }
   .app-toolbar.toolbar-compact {
     padding-top: 6px;
     padding-bottom: 6px;
   }
   .app-toolbar.toolbar-compact .species-filter-row {
-    display: none;
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    pointer-events: none;
   }
 }
 

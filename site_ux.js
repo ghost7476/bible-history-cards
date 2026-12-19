@@ -188,22 +188,46 @@
 
     let lastScrollY = window.scrollY || 0;
     let scrollTicking = false;
+    let toggleLockUntil = 0;
+
+    function setCompact(nextCompact) {
+      const isCompact = appToolbar.classList.contains("toolbar-compact");
+      if (isCompact === nextCompact) return;
+      appToolbar.classList.toggle("toolbar-compact", nextCompact);
+      // Ignore layout-shift scroll events while the sticky header resizes
+      toggleLockUntil = Date.now() + 280;
+      requestAnimationFrame(() => {
+        lastScrollY = window.scrollY || 0;
+      });
+    }
 
     function handleScroll() {
       scrollTicking = false;
-      if (appToolbar.classList.contains("mobile-tools-open")) return;
-      const activeTag = document.activeElement?.tagName;
-      if (activeTag === "INPUT" || activeTag === "SELECT") return;
-
       const curY = window.scrollY || 0;
+
+      if (Date.now() < toggleLockUntil) {
+        lastScrollY = curY;
+        return;
+      }
+
+      if (appToolbar.classList.contains("mobile-tools-open")) {
+        lastScrollY = curY;
+        return;
+      }
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === "INPUT" || activeTag === "SELECT") {
+        lastScrollY = curY;
+        return;
+      }
+
       const delta = curY - lastScrollY;
 
-      if (curY < 48) {
-        appToolbar.classList.remove("toolbar-compact");
-      } else if (delta > 12 && curY > 90) {
-        appToolbar.classList.add("toolbar-compact");
-      } else if (delta < -14) {
-        appToolbar.classList.remove("toolbar-compact");
+      if (curY <= 36) {
+        setCompact(false);
+      } else if (delta > 20 && curY > 150) {
+        setCompact(true);
+      } else if (delta < -28) {
+        setCompact(false);
       }
       lastScrollY = curY;
     }
