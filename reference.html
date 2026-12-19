@@ -3,16 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>三軌年表與跨宗教速查工具箱｜Bible History &amp; Theology Cards</title>
+  <title>三軌年表、66 卷書與跨宗教速查工具箱｜Bible History &amp; Theology Cards</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#7C4A2D" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261220-1" />
-  <link rel="stylesheet" href="visuals.css?v=20261220-1" />
-  <link rel="stylesheet" href="site_ux.css?v=20261220-1" />
+  <link rel="stylesheet" href="styles.css?v=20261220-3" />
+  <link rel="stylesheet" href="visuals.css?v=20261220-3" />
+  <link rel="stylesheet" href="site_ux.css?v=20261220-3" />
+  <style>
+    .ref-shell { max-width: 1180px; margin: 18px auto 48px; padding: 0 16px; }
+    .ref-panel { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 16px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .ref-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .ref-title { font-size: 1.35rem; font-weight: 900; color: var(--theme-primary); }
+    .ref-sub { font-size: 0.92rem; color: var(--text-sub); margin-top: 4px; }
+    .ref-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+    .ref-search { flex: 1; min-width: 220px; height: 36px; border-radius: 10px; border: 1px solid #CBD5E1; padding: 0 12px; font-size: 13.5px; background: var(--bg-card); color: var(--text-main); }
+    .ref-chip { padding: 5px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .ref-chip.active { background: var(--theme-primary); color: #fff; border-color: var(--theme-primary); }
+    .ref-table-wrap { overflow-x: auto; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .ref-table th, .ref-table td { border: 1px solid #E2E8F0; padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.6; }
+    .ref-table th { background: #F1F5F9; color: #1E293B; font-weight: 800; white-space: nowrap; }
+    .ref-table tbody tr:hover { background: rgba(124, 74, 45, 0.04); }
+    .ref-year-pill { display: inline-block; font-weight: 800; color: var(--theme-primary); background: var(--theme-soft); border: 1px solid var(--theme-border); border-radius: 8px; padding: 2px 8px; font-size: 12px; white-space: nowrap; }
+    .ref-china-col { color: #0F766E; font-weight: 600; }
+    .ref-jump-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--theme-primary); text-decoration: none; white-space: nowrap; }
+    .ref-jump-link:hover { text-decoration: underline; }
+    .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .book-card { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 6px; }
+    .book-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .book-name { font-size: 15px; font-weight: 900; color: var(--text-main); }
+    .book-cat-pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #EEF2FF; color: #3730A3; }
+    .book-cat-pill.nt { background: #FEF2F2; color: #9F1239; }
+    .book-meta { font-size: 12px; color: var(--text-sub); font-weight: 600; }
+    .book-theme { font-size: 13px; color: var(--text-main); line-height: 1.55; flex: 1; }
+    .book-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .ref-tab-pane { display: none; }
+    .ref-tab-pane.active { display: block; }
+    .dark-mode .ref-panel, .dark-mode .book-card { background: #1E293B; border-color: #334155; }
+    .dark-mode .ref-table th { background: #0F172A; color: #F1F5F9; }
+    .dark-mode .ref-table th, .dark-mode .ref-table td { border-color: #334155; color: #E2E8F0; }
+    .dark-mode .ref-chip { background: #0F172A; color: #CBD5E1; border-color: #475569; }
+    .dark-mode .ref-china-col { color: #5EEAD4; }
+    .dark-mode .ref-search { background: #0F172A; color: #F1F5F9; border-color: #475569; }
+  </style>
 </head>
 <body>
   <nav class="app-toolbar" aria-label="年表與速查工具列">
@@ -27,23 +64,255 @@
         </div>
         <div class="toolbar-actions"></div>
       </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="速查工具切換">
+        <span class="species-row-label">🧰 速查工具：</span>
+        <button class="level-tab active" data-ref-tab="timeline" type="button">⏳ 三軌歷史大年表</button>
+        <button class="level-tab" data-ref-tab="kings" type="button">👑 南北國列王 × 先知</button>
+        <button class="level-tab" data-ref-tab="books" type="button">📚 聖經 66 卷書總覽</button>
+        <button class="level-tab" data-ref-tab="matrix" type="button">🏛️ 跨宗教觀念矩陣</button>
+      </div>
     </div>
   </nav>
 
-  <main class="stage">
-    <section class="study-card theme-INT" style="padding: 28px 32px;">
-      <span class="level-pill">📜 Phase 3 預留模組</span>
-      <h1 class="card-title" style="margin-top: 10px;">三軌歷史大年表與跨宗教速查工具箱</h1>
-      <p style="color: var(--text-sub); margin-top: 8px; line-height: 1.75;">
-        本頁將提供四大讀經與歷史速查工具：<strong>三軌歷史年表（聖經 × 古代近東與羅馬 × 中國朝代）</strong>、<strong>南北國列王 × 同期先知對照表</strong>、<strong>聖經 66 卷書總覽與外連索引</strong>，以及<strong>跨宗教核心觀念比較矩陣</strong>。
-      </p>
-      <p style="margin-top: 16px;">
-        <a class="verse-link-badge" href="index.html">← 先前往「時代主軸」心智圖卡</a>
-      </p>
+  <main class="ref-shell">
+    <!-- Tab 1: Three-Track Timeline -->
+    <section class="ref-panel ref-tab-pane active" data-ref-pane="timeline">
+      <div class="ref-head">
+        <div>
+          <div class="ref-title">⏳ 三軌歷史大年表（聖經 × 古代世界 × 中國朝代）</div>
+          <div class="ref-sub">同時對照古代近東、希臘羅馬與中國歷史朝代，瞬間建立立體世界史座標。</div>
+        </div>
+      </div>
+      <div class="ref-filter-bar" id="timelineFilters">
+        <button class="ref-chip active" data-era="ALL" type="button">全部時代</button>
+        <button class="ref-chip" data-era="PRE" type="button">太古列祖</button>
+        <button class="ref-chip" data-era="EXO" type="button">出埃及士師</button>
+        <button class="ref-chip" data-era="KNG" type="button">王國時期</button>
+        <button class="ref-chip" data-era="EXL" type="button">被擄歸回</button>
+        <button class="ref-chip" data-era="INT" type="button">兩約之間</button>
+        <button class="ref-chip" data-era="GOS" type="button">福音時代</button>
+        <button class="ref-chip" data-era="ACT" type="button">使徒教會</button>
+        <button class="ref-chip" data-era="CHU" type="button">早期教會史</button>
+      </div>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>年代座標</th>
+              <th>📜 聖經事件與書卷</th>
+              <th>🌍 古代近東 / 希臘羅馬與宗教</th>
+              <th>🏯 中國同期朝代</th>
+              <th>直達圖卡</th>
+            </tr>
+          </thead>
+          <tbody id="timelineBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 2: Divided Kingdom Kings & Prophets -->
+    <section class="ref-panel ref-tab-pane" data-ref-pane="kings">
+      <div class="ref-head">
+        <div>
+          <div class="ref-title">👑 南北國列王 × 同期先知對照表（BC 930–586）</div>
+          <div class="ref-sub">解決讀列王紀、歷代志與大小先知書最容易搞混的南北國年代痛點。</div>
+        </div>
+      </div>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>時期</th>
+              <th>北國以色列（10 支派・無好王）</th>
+              <th>南國猶大（大衛王朝・守聖殿）</th>
+              <th>🔥 同期先知</th>
+              <th>關鍵歷史交會</th>
+            </tr>
+          </thead>
+          <tbody id="kingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 3: 66 Books of the Bible -->
+    <section class="ref-panel ref-tab-pane" data-ref-pane="books">
+      <div class="ref-head">
+        <div>
+          <div class="ref-title">📚 聖經 66 卷書鳥瞰與外連速查</div>
+          <div class="ref-sub">點擊任一書卷的「📖 讀經」按鈕，即可依右上角設定開啟信望愛 FHL / YouVersion / BibleGateway。</div>
+        </div>
+      </div>
+      <div class="ref-filter-bar">
+        <input id="bookSearch" class="ref-search" type="search" placeholder="搜尋書卷名、縮寫、帝國或神學主題（如：羅馬書、波斯、巴力、因信稱義）..." />
+        <button class="ref-chip active" data-book-filter="ALL" type="button">全部（66）</button>
+        <button class="ref-chip" data-book-filter="OT" type="button">舊約（39）</button>
+        <button class="ref-chip" data-book-filter="NT" type="button">新約（27）</button>
+        <button class="ref-chip" data-book-filter="摩西五經" type="button">五經</button>
+        <button class="ref-chip" data-book-filter="大先知書" type="button">大先知</button>
+        <button class="ref-chip" data-book-filter="小先知書" type="button">小先知</button>
+        <button class="ref-chip" data-book-filter="四福音書" type="button">四福音</button>
+        <button class="ref-chip" data-book-filter="保羅書信" type="button">保羅書信</button>
+      </div>
+      <div id="booksGrid" class="book-grid"></div>
+    </section>
+
+    <!-- Tab 4: Comparative Religion Matrix -->
+    <section class="ref-panel ref-tab-pane" data-ref-pane="matrix">
+      <div class="ref-head">
+        <div>
+          <div class="ref-title">🏛️ 跨宗教核心觀念比較矩陣</div>
+          <div class="ref-sub">一眼對照聖經一神觀與七大同期古代宗教／哲學體系在神觀、創世、罪惡、來世與救贖上的異同。</div>
+        </div>
+      </div>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>信仰 / 思想體系</th>
+              <th>神觀</th>
+              <th>創世與物質觀</th>
+              <th>罪與惡的來源</th>
+              <th>來世與審判</th>
+              <th>人神關係與救贖</th>
+              <th>深入圖卡</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
-  <script src="verse_links.js?v=20261220-1"></script>
-  <script src="site_ux.js?v=20261220-1"></script>
+  <script src="verse_links.js?v=20261220-3"></script>
+  <script src="data/reference_db.js?v=20261220-3"></script>
+  <script src="site_ux.js?v=20261220-3"></script>
+  <script>
+    (() => {
+      const db = window.BIBLE_REFERENCE_DB || {};
+      const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      // Top reference tab switching
+      const refTabs = document.querySelectorAll("[data-ref-tab]");
+      const refPanes = document.querySelectorAll("[data-ref-pane]");
+      refTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.refTab;
+          refTabs.forEach((b) => b.classList.toggle("active", b === btn));
+          refPanes.forEach((p) => p.classList.toggle("active", p.dataset.refPane === target));
+        });
+      });
+
+      // 1. Render Timeline
+      let timelineEra = "ALL";
+      const timelineBody = document.getElementById("timelineBody");
+      function renderTimeline() {
+        const rows = (db.timelines || []).filter((r) => timelineEra === "ALL" || r.era === timelineEra);
+        timelineBody.innerHTML = rows
+          .map(
+            (r) => `
+          <tr>
+            <td><span class="ref-year-pill">${esc(r.year)}</span></td>
+            <td><strong>${esc(r.bible)}</strong></td>
+            <td>${esc(r.world)}</td>
+            <td class="ref-china-col">${esc(r.china)}</td>
+            <td><a class="ref-jump-link" href="${esc(r.link)}">→ 看圖卡</a></td>
+          </tr>
+        `
+          )
+          .join("");
+      }
+      document.querySelectorAll("#timelineFilters .ref-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          timelineEra = chip.dataset.era;
+          document.querySelectorAll("#timelineFilters .ref-chip").forEach((c) => c.classList.toggle("active", c === chip));
+          renderTimeline();
+        });
+      });
+      renderTimeline();
+
+      // 2. Render Kings & Prophets
+      const kingsBody = document.getElementById("kingsBody");
+      kingsBody.innerHTML = (db.kingsAndProphets || [])
+        .map(
+          (k) => `
+        <tr>
+          <td><span class="ref-year-pill">${esc(k.period)}</span></td>
+          <td>${esc(k.north)}</td>
+          <td>${esc(k.south)}</td>
+          <td><strong>${esc(k.prophets)}</strong></td>
+          <td>${esc(k.highlight)}</td>
+        </tr>
+      `
+        )
+        .join("");
+
+      // 3. Render 66 Books
+      let bookFilter = "ALL";
+      let bookQuery = "";
+      const booksGrid = document.getElementById("booksGrid");
+      function renderBooks() {
+        const q = bookQuery.trim().toLowerCase();
+        const list = (db.books66 || []).filter((b) => {
+          const matchCat =
+            bookFilter === "ALL" || b.test === bookFilter || b.cat === bookFilter;
+          if (!matchCat) return false;
+          if (!q) return true;
+          return `${b.name} ${b.abbr} ${b.cat} ${b.empire} ${b.theme}`.toLowerCase().includes(q);
+        });
+        booksGrid.innerHTML = list
+          .map((b) => {
+            const verseBadge = window.BibleVerseLinks
+              ? window.BibleVerseLinks.renderBadge(b.startRef)
+              : esc(b.startRef);
+            return `
+              <article class="book-card">
+                <div class="book-card-top">
+                  <span class="book-name">${b.num}. ${esc(b.name)}（${esc(b.abbr)}）</span>
+                  <span class="book-cat-pill ${b.test === "NT" ? "nt" : ""}">${esc(b.cat)}</span>
+                </div>
+                <div class="book-meta">🏛️ 背景：${esc(b.empire)}</div>
+                <div class="book-theme">${esc(b.theme)}</div>
+                <div class="book-actions">
+                  <span>${verseBadge}</span>
+                  <a class="ref-jump-link" href="index.html#${esc(b.era)}">→ 時代圖卡</a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+      document.getElementById("bookSearch").addEventListener("input", (e) => {
+        bookQuery = e.target.value;
+        renderBooks();
+      });
+      document.querySelectorAll("[data-book-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          bookFilter = btn.dataset.bookFilter;
+          document.querySelectorAll("[data-book-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderBooks();
+        });
+      });
+      renderBooks();
+
+      // 4. Render Comparative Religion Matrix
+      const matrixBody = document.getElementById("matrixBody");
+      matrixBody.innerHTML = (db.religionMatrix || [])
+        .map(
+          (m) => `
+        <tr>
+          <td><strong>${esc(m.system)}</strong></td>
+          <td>${esc(m.god)}</td>
+          <td>${esc(m.creation)}</td>
+          <td>${esc(m.evil)}</td>
+          <td>${esc(m.afterlife)}</td>
+          <td>${esc(m.salvation)}</td>
+          <td><a class="ref-jump-link" href="${esc(m.link)}">→ 詳見圖卡</a></td>
+        </tr>
+      `
+        )
+        .join("");
+    })();
+  </script>
 </body>
 </html>

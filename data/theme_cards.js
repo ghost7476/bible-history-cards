@@ -1,5 +1,5 @@
-// Phase 1 Data — Comparative Religion & Ancient Empire Theme Cards (linked from MVP Era Cards)
-window.BIBLE_THEME_CARDS = [
+// Phase 3 Aggregator — 8 Core Theology Cards (THE-01~08) + 8 Comparative Religion Cards (REL-01~08)
+window.BIBLE_THEME_RELIGION = [
   {
     id: "REL-01",
     level: "REL",
@@ -451,4 +451,10 @@ window.BIBLE_THEME_CARDS = [
     },
     memory: "諾斯底視[[物質皆惡、靠密傳知識逃離肉體]]；異端挑戰反而催生[[27 卷正典與大公信經]]。"
   }
+];
+
+
+window.BIBLE_THEME_CARDS = [
+  ...(window.BIBLE_THEME_THEOLOGY || []),
+  ...(window.BIBLE_THEME_RELIGION || [])
 ];

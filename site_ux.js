@@ -255,8 +255,11 @@
       ]);
       await loadScriptOnce("data/era_cards.js");
     }
+    if (!window.BIBLE_THEME_CARDS) {
+      await loadScriptOnce("data/theme_theology.js");
+      await loadScriptOnce("data/theme_cards.js");
+    }
     await Promise.all([
-      window.BIBLE_THEME_CARDS ? Promise.resolve() : loadScriptOnce("data/theme_cards.js"),
       window.BIBLE_HISTORY_SCENES ? Promise.resolve() : loadScriptOnce("data/history_scenes.js")
     ]);
 

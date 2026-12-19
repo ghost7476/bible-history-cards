@@ -1,5 +1,5 @@
 // Bible History, Theology & Comparative Religion Mindmap Cards Offline Service Worker (PWA)
-const CACHE_NAME = "bible-history-cards-pwa-v20261220-2";
+const CACHE_NAME = "bible-history-cards-pwa-v20261220-3";
 
 const CORE_ASSETS = [
   "./",
@@ -25,6 +25,7 @@ const CORE_ASSETS = [
   "./data/era_act.js",
   "./data/era_chu.js",
   "./data/era_cards.js",
+  "./data/theme_theology.js",
   "./data/theme_cards.js",
   "./data/visuals_overlay.js",
   "./data/theology_ot.js",
@@ -33,6 +34,7 @@ const CORE_ASSETS = [
   "./data/religion_ot.js",
   "./data/religion_nt.js",
   "./data/religion_overlay.js",
+  "./data/reference_db.js",
   "./data/history_scenes.js"
 ];
 
