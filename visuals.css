@@ -1806,3 +1806,108 @@ html.dark-mode .muscle-img-col {
   color: #C7D2FE;
   border-color: #4F46E5;
 }
+
+
+/* =========================================================
+   Mobile Responsive Polish (<= 760px)
+   ========================================================= */
+@media (max-width: 760px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 14px;
+  }
+
+  .level-badge {
+    font-size: 13px;
+    padding: 3px 10px;
+  }
+
+  .header-sub {
+    font-size: 12px;
+  }
+
+  .header-main {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .core-bar {
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0 10px;
+    padding: 8px 10px;
+  }
+
+  .verse-badge-row {
+    gap: 6px;
+    margin-top: 4px;
+    margin-bottom: 10px;
+  }
+
+  .verse-link-badge {
+    font-size: 12px;
+    padding: 3px 9px;
+  }
+
+  .card-view-tab-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .card-view-tab-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card-view-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 12.5px;
+    padding: 6px 10px;
+  }
+
+  .ux-mini-group {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .ux-provider-select {
+    flex: 1 1 130px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .bible-subcard {
+    padding: 12px 12px;
+  }
+
+  .original-terms-grid,
+  .perspectives-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .polemic-table-wrap {
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -4px;
+  }
+
+  .polemic-table {
+    font-size: 12.5px;
+    min-width: 460px;
+  }
+
+  .polemic-table td:first-child {
+    white-space: normal;
+    min-width: 92px;
+  }
+}

@@ -430,7 +430,7 @@
             <span class="badge-ok">✓</span>
             <span class="mistake-text">${formatHighlight(card.mistake.right)}</span>
           </div>
-          ${card.mistake.reason ? `<div class="mistake-reason">${escapeHtml(card.mistake.reason)}</div>` : ""}
+          ${card.mistake.reason ? `<div class="mistake-why">${escapeHtml(card.mistake.reason)}</div>` : ""}
         </div>
       `
       : "";
@@ -447,32 +447,42 @@
     const levelLabel = LEVEL_LABELS[card.level] || card.level;
 
     stageEl.innerHTML = `
-      <article class="study-card theme-${escapeHtml(card.level)} ${state.hideDetail ? "hide-zh" : ""}" id="activeStudyCard">
+      <article class="card-sheet theme-${escapeHtml(card.level)} ${state.hideDetail ? "hide-zh" : ""}" id="activeStudyCard" data-has-tabs="${hasTabs ? "1" : "0"}">
         <header class="card-header">
-          <div class="card-title-row">
-            <span class="level-pill">${escapeHtml(levelLabel)}</span>
-            ${card.eraRange ? `<span class="era-range-pill">⏳ ${escapeHtml(card.eraRange)}</span>` : ""}
-            <span class="card-id">${escapeHtml(card.id)}</span>
+          <div class="level-badge">${escapeHtml(levelLabel)}</div>
+          <div class="header-titles">
+            <div class="header-sub">${escapeHtml(card.id)}${card.eraRange ? ` · ⏳ ${escapeHtml(card.eraRange)}` : ""}</div>
+            <h1 class="header-main">${escapeHtml(card.title)}</h1>
           </div>
-          <h1 class="card-title">${escapeHtml(card.title)}</h1>
-          <div class="core-bar">
-            <span class="core-label">核心邏輯</span>
-            <span class="core-text">${formatHighlight(card.core)}</span>
-          </div>
-          ${verseBadgesHtml}
-          ${slotBarHtml}
         </header>
+
+        <section class="core-bar">
+          <span class="core-pill">核心邏輯</span>
+          <span class="core-text">${formatHighlight(card.core)}</span>
+        </section>
+
+        ${verseBadgesHtml}
+        ${slotBarHtml}
 
         <div class="card-body">
           ${mainVisualAreaHtml}
         </div>
 
-        <footer class="card-footer">
+        <footer class="bottom-grid">
           ${mistakeHtml}
           ${memoryHtml}
         </footer>
       </article>
     `;
+
+    // Mobile branch accordion click support
+    stageEl.querySelectorAll(".branch-head").forEach((head) => {
+      head.addEventListener("click", () => {
+        if (window.innerWidth <= 760 && document.documentElement.classList.contains("mobile-branch-compact")) {
+          head.closest(".branch-card")?.classList.toggle("branch-open");
+        }
+      });
+    });
 
     // Bind card-internal view tabs
     const viewTabs = stageEl.querySelectorAll(".card-view-tab");
