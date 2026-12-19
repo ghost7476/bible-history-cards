@@ -1926,3 +1926,78 @@ html.dark-mode .muscle-img-col {
     min-width: 92px;
   }
 }
+
+
+/* Desktop hides mobile-only accordion toggle in drawer */
+.ux-mobile-only-btn {
+  display: none;
+}
+
+/* Sleek Mobile Topbar Capsule & Tab Visibility Polish */
+@media (max-width: 760px) {
+  .ux-mobile-only-btn {
+    display: inline-flex;
+  }
+
+  .mobile-nav-shell {
+    gap: 6px;
+  }
+
+  .page-nav-group {
+    padding-right: 16px;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+
+  .page-nav-group .nav-link-btn {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+
+  .mobile-nav-controls {
+    background: rgba(124, 74, 45, 0.08);
+    border: 1px solid rgba(124, 74, 45, 0.2);
+    border-radius: 999px;
+    padding: 2px 3px;
+    gap: 2px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+
+  html.dark-mode .mobile-nav-controls {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(148, 163, 184, 0.25);
+  }
+
+  .mobile-pill-btn {
+    border: none !important;
+    background: transparent !important;
+    color: var(--theme-primary) !important;
+    width: 28px;
+    height: 28px;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  html.dark-mode .mobile-pill-btn {
+    color: #E2E8F0 !important;
+  }
+
+  .mobile-pill-btn.active {
+    background: var(--theme-primary) !important;
+    color: #FFFFFF !important;
+  }
+
+  .mobile-pill-divider {
+    width: 1px;
+    height: 14px;
+    background: rgba(124, 74, 45, 0.22);
+    flex-shrink: 0;
+  }
+
+  html.dark-mode .mobile-pill-divider {
+    background: rgba(148, 163, 184, 0.28);
+  }
+}

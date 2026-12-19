@@ -116,6 +116,7 @@
 
     const mobileControls = document.createElement("div");
     mobileControls.className = "mobile-nav-controls";
+    const hasCardStage = Boolean(document.getElementById("cardStage"));
     const COMPACT_BRANCH_KEY = "bible_mobile_branch_compact_v1";
     let isBranchCompact = false;
     try {
@@ -123,26 +124,38 @@
     } catch {}
     document.documentElement.classList.toggle("mobile-branch-compact", isBranchCompact);
 
-    const hasCardStage = Boolean(document.getElementById("cardStage"));
-    mobileControls.innerHTML = `
-      ${hasCardStage ? `<button id="uxMobileAccordionBtn" class="mobile-pill-btn ${isBranchCompact ? "active" : ""}" type="button" title="切換精簡折疊／完整展開模式" aria-label="切換精簡折疊模式">${isBranchCompact ? "📖" : "📑"}</button>` : ""}
-      <button id="uxMobileSearchBtn" class="mobile-pill-btn" type="button" title="全站搜尋" aria-label="全站搜尋">🔍</button>
-      <button id="uxMobileToolsBtn" class="mobile-pill-btn" type="button" aria-expanded="false" title="展開或收合工具列">⚙️</button>
-    `;
-    mobileHeaderRow.appendChild(mobileControls);
-
-    const mobileAccordionBtn = document.getElementById("uxMobileAccordionBtn");
-    if (mobileAccordionBtn) {
-      mobileAccordionBtn.addEventListener("click", () => {
+    // Put compact-branch toggle inside the expandable tools drawer on mobile
+    const uxMiniGroup = document.querySelector(".ux-mini-group");
+    if (hasCardStage && uxMiniGroup) {
+      const accBtn = document.createElement("button");
+      accBtn.id = "uxMobileAccordionBtn";
+      accBtn.className = `ux-icon-btn ux-mobile-only-btn ${isBranchCompact ? "active" : ""}`;
+      accBtn.type = "button";
+      accBtn.title = "切換精簡折疊／完整展開分支";
+      accBtn.textContent = isBranchCompact ? "📖 展開分支" : "📑 折疊分支";
+      accBtn.addEventListener("click", () => {
         isBranchCompact = !isBranchCompact;
         document.documentElement.classList.toggle("mobile-branch-compact", isBranchCompact);
-        mobileAccordionBtn.classList.toggle("active", isBranchCompact);
-        mobileAccordionBtn.textContent = isBranchCompact ? "📖" : "📑";
+        accBtn.classList.toggle("active", isBranchCompact);
+        accBtn.textContent = isBranchCompact ? "📖 展開分支" : "📑 折疊分支";
         try {
           localStorage.setItem(COMPACT_BRANCH_KEY, isBranchCompact ? "1" : "0");
         } catch {}
       });
+      uxMiniGroup.appendChild(accBtn);
     }
+
+    // Sleek minimal 2-icon glass capsule on mobile top-right (frees up space for page tabs)
+    mobileControls.innerHTML = `
+      <button id="uxMobileSearchBtn" class="mobile-pill-btn" type="button" title="全站搜尋" aria-label="全站搜尋">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <span class="mobile-pill-divider" aria-hidden="true"></span>
+      <button id="uxMobileToolsBtn" class="mobile-pill-btn" type="button" aria-expanded="false" title="展開工具選單（字體・深色・查經網站・折疊）" aria-label="展開工具選單">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    `;
+    mobileHeaderRow.appendChild(mobileControls);
 
     const disclaimerBar = document.querySelector(".med-disclaimer-bar");
     if (disclaimerBar) {
