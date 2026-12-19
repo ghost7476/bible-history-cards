@@ -1,0 +1,17 @@
+{
+  "name": "聖經歷史、神學與跨宗教背景心智圖",
+  "short_name": "聖經歷史圖卡",
+  "description": "純靜態聖經 8 大救贖歷史時代、神學解析與古代近東／希臘羅馬跨宗教背景互動心智圖 PWA。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#7C4A2D",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

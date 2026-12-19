@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>核心神學與古代跨宗教圖鑑｜Bible History &amp; Theology Cards</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#6D28D9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261220-1" />
+  <link rel="stylesheet" href="visuals.css?v=20261220-1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261220-1" />
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="神學與宗教圖鑑工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="https://ghost7476.github.io/" title="返回心智圖學習基地｜Mindmap Learning Hub">🏠 學習基地</a>
+          <a class="nav-link-btn" href="index.html">🗺️ 時代主軸</a>
+          <a class="nav-link-btn active-page" href="themes.html">✝️ 神學與宗教</a>
+          <a class="nav-link-btn" href="history.html">⚔️ 歷史現場</a>
+          <a class="nav-link-btn" href="reference.html">📜 年表與速查</a>
+        </div>
+
+        <div class="toolbar-actions">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋神學主題或古代宗教（如：立約、古埃及、巴力、祆教、諾斯底）..." aria-label="搜尋神學與宗教圖卡" />
+          <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
+          <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
+        </div>
+      </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="神學與宗教分類篩選">
+        <span class="species-row-label">🧭 圖鑑分類：</span>
+        <button class="level-tab active" data-level="ALL" type="button">全部</button>
+        <button class="level-tab" data-level="THE" type="button">✝️ 核心神學演進</button>
+        <button class="level-tab" data-level="REL" type="button">🏛️ 古代宗教與帝國</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="card-nav-strip">
+    <button id="prevBtn" class="nav-btn" type="button">← 上一張</button>
+    <select id="cardSelect" class="nav-select" aria-label="選擇神學或宗教圖卡"></select>
+    <button id="nextBtn" class="nav-btn" type="button">下一張 →</button>
+  </div>
+
+  <main class="stage" id="cardStage"></main>
+
+  <script>window.APP_MODE = "themes";</script>
+  <script src="verse_links.js?v=20261220-1"></script>
+  <script src="data/theme_cards.js?v=20261220-1"></script>
+  <script src="data/visuals_overlay.js?v=20261220-1"></script>
+  <script src="data/theology_overlay.js?v=20261220-1"></script>
+  <script src="data/religion_overlay.js?v=20261220-1"></script>
+  <script src="visuals.js?v=20261220-1"></script>
+  <script src="app.js?v=20261220-1"></script>
+  <script src="site_ux.js?v=20261220-1"></script>
+</body>
+</html>

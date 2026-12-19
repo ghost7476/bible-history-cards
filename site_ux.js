@@ -1,0 +1,404 @@
+// Global Site UX Module for Bible History, Theology & Comparative Religion Cards:
+// 1. PWA Service Worker registration + Install App button
+// 2. Dark Mode toggle + Font Size toggle + Bible Verse Provider switcher (FHL / YouVersion / BibleGateway)
+// 3. Collapsible Mobile Toolbar Drawer + Dynamic Scroll-Shrink Sticky Header (Desktop & Mobile)
+// 4. Global Cross-Page Search Command Palette (Ctrl+K / Cmd+K)
+
+(() => {
+  const DARK_KEY = "bible_dark_mode_v1";
+  const FONT_KEY = "bible_font_scale_v1";
+
+  let isDark = false;
+  let isLargeFont = false;
+  try {
+    isDark = localStorage.getItem(DARK_KEY) === "1";
+    isLargeFont = localStorage.getItem(FONT_KEY) === "lg";
+  } catch {}
+
+  document.documentElement.classList.toggle("dark-mode", isDark);
+  document.documentElement.classList.toggle("font-scale-lg", isLargeFont);
+
+  if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  let deferredInstallPrompt = null;
+  let installBtnEl = null;
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtnEl) installBtnEl.hidden = false;
+  });
+
+  const toolbarActions = document.querySelector(".toolbar-actions");
+  if (toolbarActions) {
+    const isStandalone =
+      window.matchMedia?.("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    const currentProvider = window.BibleVerseLinks ? window.BibleVerseLinks.getProvider() : "fhl";
+
+    const group = document.createElement("div");
+    group.className = "ux-mini-group";
+    group.innerHTML = `
+      <select id="uxVerseProvider" class="ux-provider-select" aria-label="選擇外部查經網站" title="點擊經文座標時開啟的查經網站">
+        <option value="fhl" ${currentProvider === "fhl" ? "selected" : ""}>📖 信望愛 FHL</option>
+        <option value="youversion" ${currentProvider === "youversion" ? "selected" : ""}>📖 YouVersion</option>
+        <option value="biblegateway" ${currentProvider === "biblegateway" ? "selected" : ""}>📖 BibleGateway</option>
+      </select>
+      <button id="uxSearchBtn" class="ux-icon-btn" type="button" title="全站搜尋（時代・神學・宗教・現場）">
+        🔍 <span class="ux-kbd">Ctrl K</span>
+      </button>
+      <button id="uxFontBtn" class="ux-icon-btn" type="button" title="切換標準／大字體">${isLargeFont ? "A-" : "A+"}</button>
+      <button id="uxDarkBtn" class="ux-icon-btn" type="button" title="切換深色／淺色護眼模式">${isDark ? "☀️" : "🌙"}</button>
+      <button id="uxInstallBtn" class="ux-icon-btn ux-install-btn" type="button" ${isStandalone ? "hidden" : ""} title="安裝為離線 App">📲 安裝</button>
+    `;
+    toolbarActions.appendChild(group);
+
+    installBtnEl = document.getElementById("uxInstallBtn");
+
+    const providerSelect = document.getElementById("uxVerseProvider");
+    providerSelect.addEventListener("change", () => {
+      if (window.BibleVerseLinks) {
+        window.BibleVerseLinks.setProvider(providerSelect.value);
+      }
+    });
+
+    const darkBtn = document.getElementById("uxDarkBtn");
+    darkBtn.addEventListener("click", () => {
+      isDark = !isDark;
+      document.documentElement.classList.toggle("dark-mode", isDark);
+      darkBtn.textContent = isDark ? "☀️" : "🌙";
+      try {
+        localStorage.setItem(DARK_KEY, isDark ? "1" : "0");
+      } catch {}
+    });
+
+    const fontBtn = document.getElementById("uxFontBtn");
+    fontBtn.addEventListener("click", () => {
+      isLargeFont = !isLargeFont;
+      document.documentElement.classList.toggle("font-scale-lg", isLargeFont);
+      fontBtn.textContent = isLargeFont ? "A-" : "A+";
+      try {
+        localStorage.setItem(FONT_KEY, isLargeFont ? "lg" : "md");
+      } catch {}
+      window.dispatchEvent(new Event("resize"));
+    });
+
+    document.getElementById("uxSearchBtn").addEventListener("click", openCmdk);
+
+    installBtnEl.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        try {
+          await deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") installBtnEl.hidden = true;
+          deferredInstallPrompt = null;
+          return;
+        } catch {}
+      }
+      alert("📱 安裝離線 App 方式：\n點選瀏覽器選單（⋮ 或分享鈕），選擇「安裝應用程式」或「加入主畫面」，離線也能隨時查閱聖經歷史與神學圖卡！");
+    });
+  }
+
+  // Mobile Compact Toolbar Drawer + Dynamic Auto-Shrink on Scroll (Mobile & Desktop)
+  const appToolbar = document.querySelector(".app-toolbar");
+  const toolbarRowTop = document.querySelector(".toolbar-row-top");
+  const pageNavGroup = document.querySelector(".page-nav-group");
+  if (appToolbar && toolbarRowTop && pageNavGroup) {
+    const mobileHeaderRow = document.createElement("div");
+    mobileHeaderRow.className = "mobile-nav-shell";
+    toolbarRowTop.insertBefore(mobileHeaderRow, pageNavGroup);
+    mobileHeaderRow.appendChild(pageNavGroup);
+
+    const mobileControls = document.createElement("div");
+    mobileControls.className = "mobile-nav-controls";
+    const COMPACT_BRANCH_KEY = "bible_mobile_branch_compact_v1";
+    let isBranchCompact = false;
+    try {
+      isBranchCompact = localStorage.getItem(COMPACT_BRANCH_KEY) === "1";
+    } catch {}
+    document.documentElement.classList.toggle("mobile-branch-compact", isBranchCompact);
+
+    const hasCardStage = Boolean(document.getElementById("cardStage"));
+    mobileControls.innerHTML = `
+      ${hasCardStage ? `<button id="uxMobileAccordionBtn" class="mobile-pill-btn ${isBranchCompact ? "active" : ""}" type="button" title="切換精簡折疊／完整展開模式" aria-label="切換精簡折疊模式">${isBranchCompact ? "📖" : "📑"}</button>` : ""}
+      <button id="uxMobileSearchBtn" class="mobile-pill-btn" type="button" title="全站搜尋" aria-label="全站搜尋">🔍</button>
+      <button id="uxMobileToolsBtn" class="mobile-pill-btn" type="button" aria-expanded="false" title="展開或收合工具列">⚙️</button>
+    `;
+    mobileHeaderRow.appendChild(mobileControls);
+
+    const mobileAccordionBtn = document.getElementById("uxMobileAccordionBtn");
+    if (mobileAccordionBtn) {
+      mobileAccordionBtn.addEventListener("click", () => {
+        isBranchCompact = !isBranchCompact;
+        document.documentElement.classList.toggle("mobile-branch-compact", isBranchCompact);
+        mobileAccordionBtn.classList.toggle("active", isBranchCompact);
+        mobileAccordionBtn.textContent = isBranchCompact ? "📖" : "📑";
+        try {
+          localStorage.setItem(COMPACT_BRANCH_KEY, isBranchCompact ? "1" : "0");
+        } catch {}
+      });
+    }
+
+    const disclaimerBar = document.querySelector(".med-disclaimer-bar");
+    if (disclaimerBar) {
+      const DISC_KEY = "bible_disclaimer_dismissed_v1";
+      let dismissed = false;
+      try {
+        dismissed = localStorage.getItem(DISC_KEY) === "1";
+      } catch {}
+      if (dismissed) {
+        disclaimerBar.classList.add("disclaimer-dismissed");
+      } else {
+        disclaimerBar.classList.add("disclaimer-collapsible");
+      }
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "disclaimer-close-btn";
+      closeBtn.title = "隱藏提示列";
+      closeBtn.setAttribute("aria-label", "隱藏提示列");
+      closeBtn.textContent = "✕";
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        disclaimerBar.classList.add("disclaimer-dismissed");
+        try {
+          localStorage.setItem(DISC_KEY, "1");
+        } catch {}
+      });
+      disclaimerBar.appendChild(closeBtn);
+      disclaimerBar.addEventListener("click", () => {
+        if (window.innerWidth <= 760) {
+          disclaimerBar.classList.toggle("disclaimer-expanded");
+        }
+      });
+    }
+
+    document.getElementById("uxMobileSearchBtn").addEventListener("click", openCmdk);
+    const mobileToolsBtn = document.getElementById("uxMobileToolsBtn");
+    mobileToolsBtn.addEventListener("click", () => {
+      const isOpen = appToolbar.classList.toggle("mobile-tools-open");
+      mobileToolsBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      mobileToolsBtn.classList.toggle("active", isOpen);
+      if (isOpen) appToolbar.classList.remove("toolbar-compact");
+    });
+
+    let lastScrollY = window.scrollY || 0;
+    let scrollTicking = false;
+
+    function handleScroll() {
+      scrollTicking = false;
+      if (appToolbar.classList.contains("mobile-tools-open")) return;
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === "INPUT" || activeTag === "SELECT") return;
+
+      const curY = window.scrollY || 0;
+      const delta = curY - lastScrollY;
+
+      if (curY < 48) {
+        appToolbar.classList.remove("toolbar-compact");
+      } else if (delta > 12 && curY > 90) {
+        appToolbar.classList.add("toolbar-compact");
+      } else if (delta < -14) {
+        appToolbar.classList.remove("toolbar-compact");
+      }
+      lastScrollY = curY;
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(handleScroll);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // Global Command Palette (Ctrl+K)
+  let indexBuilt = false;
+  let searchItems = [];
+  let activeFilter = "ALL";
+  let activeIdx = 0;
+
+  function loadScriptOnce(src) {
+    return new Promise((resolve) => {
+      if (document.querySelector(`script[src^="${src}"]`)) {
+        resolve();
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = `${src}?v=20261220-1`;
+      s.onload = resolve;
+      s.onerror = resolve;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ensureAllDataLoaded() {
+    if (indexBuilt) return;
+    await Promise.all([
+      window.BIBLE_ERA_CARDS ? Promise.resolve() : loadScriptOnce("data/era_cards.js"),
+      window.BIBLE_THEME_CARDS ? Promise.resolve() : loadScriptOnce("data/theme_cards.js"),
+      window.BIBLE_HISTORY_SCENES ? Promise.resolve() : loadScriptOnce("data/history_scenes.js")
+    ]);
+
+    searchItems = [];
+    (window.BIBLE_ERA_CARDS || []).forEach((c) => {
+      searchItems.push({
+        type: "eras",
+        badge: `🗺️ 時代 · ${c.id}`,
+        title: c.title,
+        sub: String(c.core || "").replace(/\[\[|\]\]/g, ""),
+        url: `index.html#${c.level}/${c.id}`,
+        haystack: `${c.id} ${c.level} ${c.eraRange || ""} ${c.title} ${c.core} ${(c.verses || []).join(" ")}`.toLowerCase()
+      });
+    });
+    (window.BIBLE_THEME_CARDS || []).forEach((c) => {
+      searchItems.push({
+        type: "themes",
+        badge: `${c.level === "REL" ? "🏛️ 宗教" : "✝️ 神學"} · ${c.id}`,
+        title: c.title,
+        sub: String(c.core || "").replace(/\[\[|\]\]/g, ""),
+        url: `themes.html#${c.level}/${c.id}`,
+        haystack: `${c.id} ${c.level} ${c.title} ${c.core}`.toLowerCase()
+      });
+    });
+    (window.BIBLE_HISTORY_SCENES || []).forEach((s) => {
+      searchItems.push({
+        type: "history",
+        badge: `⚔️ 現場 · ${s.id}`,
+        title: s.title,
+        sub: s.summary || "",
+        url: `history.html#${s.id}`,
+        haystack: `${s.id} ${s.title} ${s.summary || ""}`.toLowerCase()
+      });
+    });
+    indexBuilt = true;
+  }
+
+  let backdropEl = null;
+  let inputEl = null;
+  let listEl = null;
+
+  function ensureModal() {
+    if (backdropEl) return;
+    backdropEl = document.createElement("div");
+    backdropEl.className = "cmdk-backdrop";
+    backdropEl.innerHTML = `
+      <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="全站搜尋">
+        <div class="cmdk-head">
+          <input id="cmdkInput" class="cmdk-input" type="search" placeholder="搜尋時代、經文、神學或古代宗教（如：十災、埃及、祆教、法利賽、尼西亞）..." />
+          <button id="cmdkClose" class="cmdk-close" type="button">Esc</button>
+        </div>
+        <div class="cmdk-filters">
+          <button class="cmdk-filter active" data-filter="ALL" type="button">全部</button>
+          <button class="cmdk-filter" data-filter="eras" type="button">🗺️ 時代主軸</button>
+          <button class="cmdk-filter" data-filter="themes" type="button">✝️ 神學與宗教</button>
+          <button class="cmdk-filter" data-filter="history" type="button">⚔️ 歷史現場</button>
+        </div>
+        <div id="cmdkList" class="cmdk-list"></div>
+      </div>
+    `;
+    document.body.appendChild(backdropEl);
+    inputEl = backdropEl.querySelector("#cmdkInput");
+    listEl = backdropEl.querySelector("#cmdkList");
+
+    backdropEl.addEventListener("click", (e) => {
+      if (e.target === backdropEl) closeCmdk();
+    });
+    backdropEl.querySelector("#cmdkClose").addEventListener("click", closeCmdk);
+    backdropEl.querySelectorAll(".cmdk-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        activeIdx = 0;
+        backdropEl.querySelectorAll(".cmdk-filter").forEach((b) => b.classList.toggle("active", b === btn));
+        renderResults();
+      });
+    });
+    inputEl.addEventListener("input", () => {
+      activeIdx = 0;
+      renderResults();
+    });
+    inputEl.addEventListener("keydown", (e) => {
+      const items = listEl.querySelectorAll(".cmdk-item");
+      if (e.key === "Escape") {
+        closeCmdk();
+      } else if (e.key === "ArrowDown" && items.length) {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % items.length;
+        updateActive(items);
+      } else if (e.key === "ArrowUp" && items.length) {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + items.length) % items.length;
+        updateActive(items);
+      } else if (e.key === "Enter" && items[activeIdx]) {
+        e.preventDefault();
+        window.location.href = items[activeIdx].dataset.url;
+        closeCmdk();
+      }
+    });
+  }
+
+  function updateActive(items) {
+    items.forEach((el, idx) => {
+      el.classList.toggle("active", idx === activeIdx);
+      if (idx === activeIdx) el.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function renderResults() {
+    const q = (inputEl.value || "").trim().toLowerCase();
+    const matched = searchItems
+      .filter((it) => (activeFilter === "ALL" || it.type === activeFilter) && (!q || it.haystack.includes(q)))
+      .slice(0, 30);
+
+    if (!matched.length) {
+      listEl.innerHTML = `<div class="cmdk-empty">找不到符合「${q}」的卡片</div>`;
+      return;
+    }
+
+    listEl.innerHTML = matched
+      .map(
+        (it, idx) => `
+        <a class="cmdk-item ${idx === activeIdx ? "active" : ""}" href="${it.url}" data-url="${it.url}">
+          <div class="cmdk-item-top">
+            <span class="cmdk-badge">${it.badge}</span>
+            <span class="cmdk-title">${it.title}</span>
+          </div>
+          <div class="cmdk-sub">${it.sub}</div>
+        </a>
+      `
+      )
+      .join("");
+  }
+
+  async function openCmdk() {
+    ensureModal();
+    backdropEl.classList.add("open");
+    inputEl.value = "";
+    activeIdx = 0;
+    listEl.innerHTML = `<div class="cmdk-empty">載入全站索引中...</div>`;
+    inputEl.focus();
+    await ensureAllDataLoaded();
+    renderResults();
+  }
+
+  function closeCmdk() {
+    if (backdropEl) backdropEl.classList.remove("open");
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openCmdk();
+    } else if (e.key === "Escape" && backdropEl && backdropEl.classList.contains("open")) {
+      closeCmdk();
+    }
+  });
+})();
