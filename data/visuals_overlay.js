@@ -332,5 +332,140 @@ window.BIBLE_VISUALS = {
         }
       }
     ]
+  },
+
+  "EXO-05": {
+    slots: {
+      label: "士師記「向下螺旋」歷史循環公式",
+      hint: "每一輪都比前一輪更深墮落，凸顯沒有神作王的悲劇",
+      blocks: [
+        { text: "行惡拜巴力", role: "背約混合", kind: "danger" },
+        { text: "被交外邦欺壓", role: "立約管教", kind: "warn" },
+        { text: "痛苦哀求神", role: "呼求拯救", kind: "sub" },
+        { text: "興起士師拯救", role: "恩典介入", kind: "ok" },
+        { text: "太平後再度更深墮落", role: "螺旋下墜", kind: "danger" }
+      ]
+    }
+  },
+
+  "KNG-03": {
+    tabs: [
+      {
+        id: "matrix",
+        icon: "⚖️",
+        label: "北國以色列 vs 南國猶大矩陣",
+        badge: "南北國對照",
+        type: "matrix",
+        data: {
+          title: "分裂王國（BC 930 起）：北國以色列 vs 南國猶大一表看懂",
+          subtitle: "讀列王紀與先知書最常迷路的痛點，先看懂南北國差異就打通一半舊約！",
+          headers: ["比較項目", "北國以色列", "南國猶大", "關鍵差異", "歷史結局"],
+          rows: [
+            { group: "支派與首都", groupType: "g1", ending: "10 支派／撒瑪利亞", rule: "2 支派（猶大＋便雅憫）／耶路撒冷", after: "南國保有[[耶路撒冷聖殿]]", zh: "北國面積與人口較大，但失去合法敬拜中心" },
+            { group: "王朝穩定度", groupType: "ex", isException: true, ending: "19 王／9 個王朝（政變頻仍）", rule: "20 王／始終守[[大衛單一王朝]]", after: "北國無一好王；南國有 8 位好王", zh: "大衛之約保守南國王統不中斷" },
+            { group: "代表先知", groupType: "g2", ending: "以利亞、以利沙、阿摩司、何西阿", rule: "以賽亞、彌迦、耶利米、西番雅", after: "先知為[[立約檢察官]]", zh: "讀先知書務必先確認對象是北國還是南國" },
+            { group: "亡國帝國", groupType: "g3", ending: "BC 722 亡於[[新亞述]]", rule: "BC 586 亡於[[新巴比倫]]", after: "南國比北國多存續 136 年", zh: "亞述採強制混居；巴比倫毀殿擄人後 70 年歸回" }
+          ],
+          exceptionNote: "口訣記憶：『北國十支派、金牛犢、BC 722 亡亞述』；『南國大衛家、守聖殿、BC 586 亡巴比倫』。"
+        }
+      }
+    ]
+  },
+
+  "KNG-05": {
+    tabs: [
+      {
+        id: "timeline",
+        icon: "⏱️",
+        label: "亞述與巴比倫雙亡國時間軸",
+        badge: "時間軸",
+        type: "timeline",
+        data: {
+          title: "從北國滅亡（BC 722）到南國滅亡（BC 586）關鍵霸權更迭軸",
+          subtitle: "對照亞述與巴比倫霸權交替，秒懂希西家解圍、約西亞改革與被擄歸回的時間差。",
+          tracks: [
+            {
+              tag: "兩國命運軌",
+              nuance: "BC 722 北國陷落 → BC 701 耶路撒冷解圍 → BC 586 南國聖殿被毀",
+              color: "#1E3A8A",
+              startLabel: "BC 750",
+              endLabel: "BC 530",
+              nowX: 250,
+              nowLabel: "BC 701 希西家解圍",
+              band: { x1: 140, x2: 430, label: "亞述轉巴比倫霸權期（136 年緩衝）" },
+              points: [
+                { x: 140, label: "BC 722 亞述滅北國" },
+                { x: 350, label: "BC 622 約西亞改革", below: true },
+                { x: 430, label: "BC 586 巴比倫滅南國" },
+                { x: 520, label: "BC 539 波斯歸回" }
+              ],
+              jp: "北國覆滅後，南國獲得 [[136 年]] 的悔改緩衝期，最終仍因背道遭巴比倫三次被擄。",
+              zh: "BC 539 波斯居魯士滅巴比倫，開啟猶大歸回重建第二聖殿。"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "GOS-01": {
+    tabs: [
+      {
+        id: "matrix",
+        icon: "⚖️",
+        label: "四福音書四重視角矩陣",
+        badge: "四福音對照",
+        type: "matrix",
+        data: {
+          title: "四福音書受眾、主題與基督畫像對照表",
+          subtitle: "四卷福音書不是重複抄寫，而是從四個鏡頭立體呈現耶穌基督的身分與使命。",
+          headers: ["書卷", "主要受眾", "耶穌核心畫像", "代表開場／特色", "核心神學焦點"],
+          rows: [
+            { group: "馬太福音", groupType: "g1", ending: "猶太讀者", rule: "[[應許的君王彌賽亞]]", after: "從亞伯拉罕與大衛家譜開場，大量引用舊約應驗", zh: "耶穌成全摩西律法與先知預言（五大講論）" },
+            { group: "馬可福音", groupType: "g2", ending: "羅馬受苦信徒", rule: "[[受苦的忠心僕人]]", after: "篇幅最精煉、節奏明快（反覆用『立刻』）", zh: "強調門徒背起十字架跟隨受苦彌賽亞" },
+            { group: "路加福音", groupType: "g3", ending: "希臘外邦知識分子", rule: "[[普世救主與完全人子]]", after: "古典史學序言，與《使徒行傳》成上下冊", zh: "極度關懷婦女、窮人、稅吏、撒瑪利亞人與外邦人" },
+            { group: "約翰福音", groupType: "ex", isException: true, ending: "普世眾教會", rule: "[[太初永恆的神子（Logos）]]", after: "逾 90% 獨特內容；七大神蹟＋七個『我是』", zh: "道成肉身顯明父神榮耀，信祂即得永生" }
+          ],
+          exceptionNote: "馬太、馬可、路加稱『符類福音（Synoptic Gospels）』；約翰福音成書較晚，著重補完深層基督論與長篇對話。"
+        }
+      }
+    ]
+  },
+
+  "CHU-03": {
+    slots: {
+      label: "早期教會四大公會議正統護欄",
+      hint: "回應異端挑戰，確立歷代天主教・東正教・更正教共同信經",
+      blocks: [
+        { text: "AD 325 尼西亞", role: "子與父同質（反亞流）", kind: "core" },
+        { text: "AD 381 君士坦丁堡", role: "聖靈完全神性（三位一體）", kind: "ok" },
+        { text: "AD 431 以弗所", role: "基督一位格（反分裂二位）", kind: "sub" },
+        { text: "AD 451 迦克墩", role: "神人二性四不界線", kind: "accent" }
+      ]
+    }
+  },
+
+  "CHU-04": {
+    tabs: [
+      {
+        id: "matrix",
+        icon: "⚖️",
+        label: "亞伯拉罕三大宗教比較矩陣",
+        badge: "跨宗教對照",
+        type: "matrix",
+        data: {
+          title: "猶太教 × 基督教 × 伊斯蘭教：歷史交集與核心神學分歧",
+          subtitle: "客觀呈現三大亞伯拉罕一神信仰的共同源流與不可化約的核心差異。",
+          headers: ["對照維度", "猶太教", "基督教", "伊斯蘭教", "歷史與神學觀察"],
+          rows: [
+            { group: "神觀", groupType: "g1", ending: "絕對獨一神（YHWH）", rule: "獨一神・[[三位一體]]（父子聖靈）", after: "絕對獨一真主（Allah / Tawhid）", zh: "三教皆為倫理一神論、反對偶像崇拜" },
+            { group: "核心經典", groupType: "g2", ending: "希伯來聖經（塔納赫）＋塔木德", rule: "新舊約聖經（66／73 卷）", after: "《古蘭經》＋聖訓（Hadith）", zh: "同尊亞伯拉罕、摩西、大衛等歷史先知" },
+            { group: "耶穌定位", groupType: "ex", isException: true, ending: "第一世紀猶太教師（非彌賽亞）", rule: "[[道成肉身的神子、彌賽亞與救主]]", after: "童女所生之偉大先知爾撒（[[否認神性與十架受死]]）", zh: "『耶穌是誰』是三教最核心的神學分水嶺" },
+            { group: "救贖途徑", groupType: "g3", ending: "悔改、禱告、慈善與遵行妥拉", rule: "[[基督十字架代贖與因信稱義]]", after: "順服真主旨意（五功）與真主憐憫", zh: "三者對罪觀與人神和好機制截然不同" }
+          ],
+          exceptionNote: "成熟的跨宗教素養在於『既肯定同源歷史與倫理善意，也清楚尊重彼此不可模糊的核心教義差異』。"
+        }
+      }
+    ]
   }
 };

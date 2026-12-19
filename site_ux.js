@@ -242,8 +242,20 @@
 
   async function ensureAllDataLoaded() {
     if (indexBuilt) return;
+    if (!window.BIBLE_ERA_CARDS) {
+      await Promise.all([
+        loadScriptOnce("data/era_pre.js"),
+        loadScriptOnce("data/era_exo.js"),
+        loadScriptOnce("data/era_kng.js"),
+        loadScriptOnce("data/era_exl.js"),
+        loadScriptOnce("data/era_int.js"),
+        loadScriptOnce("data/era_gos.js"),
+        loadScriptOnce("data/era_act.js"),
+        loadScriptOnce("data/era_chu.js")
+      ]);
+      await loadScriptOnce("data/era_cards.js");
+    }
     await Promise.all([
-      window.BIBLE_ERA_CARDS ? Promise.resolve() : loadScriptOnce("data/era_cards.js"),
       window.BIBLE_THEME_CARDS ? Promise.resolve() : loadScriptOnce("data/theme_cards.js"),
       window.BIBLE_HISTORY_SCENES ? Promise.resolve() : loadScriptOnce("data/history_scenes.js")
     ]);
