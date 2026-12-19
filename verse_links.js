@@ -144,8 +144,10 @@
       return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(passage)}&version=CUVMPT`;
     }
     // Default: FHL 信望愛 (Traditional Chinese + Strong's + Commentaries)
-    const secParam = verseStart ? `&sec=${verseStart}` : "";
-    return `https://bible.fhl.net/new/read.php?VERSION1=unv&chineses=${encodeURIComponent(book.fhl)}&chap=${chap}${secParam}`;
+    // Must include TABFLAG=1 & submit1=閱讀 so FHL executes the query and renders the full chapter,
+    // plus #<verseStart> anchor to jump straight to the target verse!
+    const anchor = verseStart ? `#${verseStart}` : "";
+    return `https://bible.fhl.net/new/read.php?VERSION1=unv&TABFLAG=1&chineses=${encodeURIComponent(book.fhl)}&chap=${chap}&submit1=${encodeURIComponent("閱讀")}${anchor}`;
   }
 
   function renderBadge(refStr) {
