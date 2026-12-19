@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聖經歷史、神學與跨宗教背景心智圖</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f6f1;
+      --card: #ffffff;
+      --text: #1f242d;
+      --muted: #5c6473;
+      --accent: #7c4a2d;
+      --border: #e4ddd1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #13161b;
+        --card: #1c2129;
+        --text: #eef1f6;
+        --muted: #9aa4b5;
+        --accent: #d4a373;
+        --border: #2c3442;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    main {
+      max-width: 680px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      line-height: 1.35;
+    }
+    p { margin: 0 0 14px; color: var(--muted); }
+    ul { margin: 12px 0 0; padding-left: 20px; color: var(--text); }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Bible History &amp; Theology Cards · 建置中</span>
+    <h1>聖經歷史、神學與跨宗教背景心智圖</h1>
+    <p>以純靜態互動心智圖架構整理聖經 8 大救贖歷史時代、神學核心脈絡，以及同期古代近東與希臘羅馬跨宗教背景。</p>
+    <ul>
+      <li><strong>三層經文策略</strong>：主卡座標徽章 → 分頁精選鑰節 → 一鍵外連查整章</li>
+      <li><strong>神學解析外掛</strong>：立約、救贖、預表與不同傳統視角對照</li>
+      <li><strong>跨宗教歷史背景</strong>：美索不達米亞、古埃及、迦南、波斯祆教、希臘哲學、羅馬崇拜與諾斯底主義</li>
+    </ul>
+  </main>
+</body>
+</html>
