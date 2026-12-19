@@ -139,7 +139,7 @@
       .join("");
 
     const noteHtml = matrix.exceptionNote
-      ? `<div class="matrix-note-bar">⚠️ <strong>安全與防雷提醒：</strong>${escapeHtml(matrix.exceptionNote)}</div>`
+      ? `<div class="matrix-note-bar">💡 <strong>歷史與神學重點提醒：</strong>${escapeHtml(matrix.exceptionNote)}</div>`
       : "";
 
     const hdrs = Array.isArray(matrix.headers) && matrix.headers.length === 5
@@ -186,8 +186,8 @@
         `<line x1="40" y1="46" x2="554" y2="46" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />`
       );
       segs.push(`<polygon points="562,46 550,40 550,52" fill="#94A3B8" />`);
-      segs.push(`<text x="42" y="72" font-size="11" font-weight="700" fill="#94A3B8">過去</text>`);
-      segs.push(`<text x="558" y="72" text-anchor="end" font-size="11" font-weight="700" fill="#94A3B8">未來</text>`);
+      segs.push(`<text x="42" y="72" font-size="11" font-weight="700" fill="#94A3B8">${escapeHtml(tr.startLabel || "早期")}</text>`);
+      segs.push(`<text x="558" y="72" text-anchor="end" font-size="11" font-weight="700" fill="#94A3B8">${escapeHtml(tr.endLabel || "後期")}</text>`);
 
       // Optional duration highlight band (x1..x2)
       if (tr.band) {
@@ -246,7 +246,7 @@
       );
       segs.push(`<circle cx="${nowX}" cy="46" r="4" fill="#0F172A" />`);
       segs.push(
-        `<text x="${nowX}" y="76" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0F172A">▲ 現在</text>`
+        `<text x="${nowX}" y="76" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0F172A">▲ ${escapeHtml(tr.nowLabel || "關鍵轉折")}</text>`
       );
 
       return `<svg viewBox="0 0 600 84" role="img" aria-label="${escapeHtml(tr.tag)}">${segs.join("")}</svg>`;
@@ -341,7 +341,7 @@
               </div>
               ${st.kana ? `<div class="kana-text">${formatKana(plain, st.kana)}</div>` : ""}
               ${st.zh ? `<div class="zh-text" title="點擊顯示/隱藏解析">${formatHighlight(st.zh)}</div>` : ""}
-              ${st.scene ? `<span class="scale-scene-tag">🎯 建議處置：${escapeHtml(st.scene)}</span>` : ""}
+              ${st.scene ? `<span class="scale-scene-tag">🎯 ${escapeHtml(scale.scenePrefix || "歷史實例")}：${escapeHtml(st.scene)}</span>` : ""}
             </div>
           </div>
         `;
@@ -416,7 +416,7 @@
               </div>
               ${it.kana ? `<div class="kana-text">${formatKana(plain, it.kana)}</div>` : ""}
               ${it.zh ? `<div class="zh-text" title="點擊顯示/隱藏翻譯">${escapeHtml(it.zh)}</div>` : ""}
-              ${it.bad ? `<div class="venn-ex-bad">✕ 翻車：${escapeHtml(it.bad)}</div>` : ""}
+              ${it.bad ? `<div class="venn-ex-bad">✕ 常見混淆：${escapeHtml(it.bad)}</div>` : ""}
               ${isOverlap && it.tip ? `<div class="venn-ex-tip">💡 ${escapeHtml(it.tip)}</div>` : ""}
             </div>
           `;
