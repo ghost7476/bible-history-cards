@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261220-5" />
-  <link rel="stylesheet" href="visuals.css?v=20261220-7" />
+  <link rel="stylesheet" href="visuals.css?v=20261220-9" />
   <link rel="stylesheet" href="site_ux.css?v=20261220-5" />
   <style>
     .ref-shell { max-width: 1180px; margin: 18px auto 48px; padding: 0 16px; }
@@ -76,6 +76,8 @@
       <div class="species-filter-row" role="tablist" aria-label="速查工具切換">
         <span class="species-row-label">🧰 速查工具：</span>
         <button class="level-tab active" data-ref-tab="timeline" type="button">⏳ 三軌歷史大年表</button>
+        <button class="level-tab" data-ref-tab="maps" type="button">🗺️ 聖經地理路線（6）</button>
+        <button class="level-tab" data-ref-tab="genealogy" type="button">🌳 家譜與防臉盲（3）</button>
         <button class="level-tab" data-ref-tab="kings" type="button">👑 南北國列王 × 先知</button>
         <button class="level-tab" data-ref-tab="books" type="button">📚 聖經 66 卷書總覽</button>
         <button class="level-tab" data-ref-tab="matrix" type="button">🏛️ 跨宗教觀念矩陣</button>
@@ -190,10 +192,36 @@
         </table>
       </div>
     </section>
+
+    <!-- Tab 5: Biblical SVG Maps Hub -->
+    <section class="ref-panel ref-tab-pane" data-ref-pane="maps">
+      <div class="ref-head">
+        <div>
+          <div class="ref-title">🗺️ 聖經極簡地理與六大經典路線圖</div>
+          <div class="ref-sub">涵蓋肥沃月彎地緣夾心餅、亞伯拉罕遷徙、出埃及進迦南、被擄歸回、耶穌足跡與保羅宣教旅程（每張亦已自動掛載於對應時代卡分頁）。</div>
+        </div>
+      </div>
+      <div class="ref-filter-bar" id="mapPickerBar"></div>
+      <div id="mapRenderSlot"></div>
+    </section>
+
+    <!-- Tab 6: Genealogy & Anti-Confusion Hub -->
+    <section class="ref-panel ref-tab-pane" data-ref-pane="genealogy">
+      <div class="ref-head">
+        <div>
+          <div class="ref-title">🌳 防臉盲家譜與易混淆人物速查</div>
+          <div class="ref-sub">一次釐清四代希律王、新約同名馬利亞／雅各／約翰，以及以色列十二支派分布與性格。</div>
+        </div>
+      </div>
+      <div class="ref-filter-bar" id="treePickerBar"></div>
+      <div id="treeRenderSlot"></div>
+    </section>
   </main>
 
   <script src="verse_links.js?v=20261220-8"></script>
   <script src="data/reference_db.js?v=20261220-3"></script>
+  <script src="data/maps_and_genealogy.js?v=20261220-9"></script>
+  <script src="visuals.js?v=20261220-9"></script>
   <script src="site_ux.js?v=20261220-7"></script>
   <script>
     (() => {
@@ -320,6 +348,54 @@
       `
         )
         .join("");
+
+      // 5. Render 6 Biblical SVG Maps
+      const maps = window.BIBLE_MAPS || [];
+      const mapPickerBar = document.getElementById("mapPickerBar");
+      const mapRenderSlot = document.getElementById("mapRenderSlot");
+      if (maps.length && mapPickerBar && mapRenderSlot && window.VisualComponents) {
+        let curMapIdx = 0;
+        function renderMapPicker() {
+          mapPickerBar.innerHTML = maps
+            .map(
+              (m, idx) =>
+                `<button class="ref-chip ${idx === curMapIdx ? "active" : ""}" data-map-idx="${idx}" type="button">🗺️ ${esc(m.tabLabel)}</button>`
+            )
+            .join("");
+          mapRenderSlot.innerHTML = window.VisualComponents.renderBibleMap(maps[curMapIdx]);
+          mapPickerBar.querySelectorAll("[data-map-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              curMapIdx = Number(btn.dataset.mapIdx) || 0;
+              renderMapPicker();
+            });
+          });
+        }
+        renderMapPicker();
+      }
+
+      // 6. Render 3 Anti-Confusion Genealogy / Tribe Trees
+      const trees = window.BIBLE_GENEALOGIES || [];
+      const treePickerBar = document.getElementById("treePickerBar");
+      const treeRenderSlot = document.getElementById("treeRenderSlot");
+      if (trees.length && treePickerBar && treeRenderSlot && window.VisualComponents) {
+        let curTreeIdx = 0;
+        function renderTreePicker() {
+          treePickerBar.innerHTML = trees
+            .map(
+              (g, idx) =>
+                `<button class="ref-chip ${idx === curTreeIdx ? "active" : ""}" data-tree-idx="${idx}" type="button">🌳 ${esc(g.tabLabel)}</button>`
+            )
+            .join("");
+          treeRenderSlot.innerHTML = window.VisualComponents.renderFamilyTree(trees[curTreeIdx]);
+          treePickerBar.querySelectorAll("[data-tree-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              curTreeIdx = Number(btn.dataset.treeIdx) || 0;
+              renderTreePicker();
+            });
+          });
+        }
+        renderTreePicker();
+      }
     })();
   </script>
 </body>

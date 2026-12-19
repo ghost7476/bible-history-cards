@@ -1406,6 +1406,146 @@
     `;
   }
 
+  function renderBibleMap(data) {
+    if (!data) return "";
+    const arrowId = nextUid("mapArrow");
+
+    const regionsSvg = (data.regions || [])
+      .map(
+        (r) => `
+        <g>
+          <ellipse cx="${r.cx}" cy="${r.cy}" rx="${r.rx}" ry="${r.ry}" fill="${escapeHtml(r.color)}" fill-opacity="0.14" stroke="${escapeHtml(r.color)}" stroke-width="1.4" stroke-dasharray="4 3" />
+          <text x="${r.cx}" y="${r.cy + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${escapeHtml(r.color)}">${escapeHtml(r.label)}</text>
+        </g>
+      `
+      )
+      .join("");
+
+    const waterSvg = (data.waters || [])
+      .map((w) => {
+        if (w.kind === "path") {
+          return `<path d="${escapeHtml(w.d)}" fill="${escapeHtml(w.fill || "none")}" stroke="#60A5FA" stroke-width="${w.strokeW || 2.2}" stroke-linecap="round" opacity="0.7" />`;
+        }
+        return `<rect x="${w.x}" y="${w.y}" width="${w.w}" height="${w.h}" rx="${w.rx || 10}" fill="#DBEAFE" opacity="0.55" />`;
+      })
+      .join("");
+
+    const waterLabelsSvg = (data.waterLabels || [])
+      .map(
+        (wl) =>
+          `<text x="${wl.x}" y="${wl.y}" text-anchor="middle" font-size="10.5" font-weight="700" font-style="italic" fill="#2563EB" opacity="0.85">${escapeHtml(wl.text)}</text>`
+      )
+      .join("");
+
+    const routesSvg = (data.routes || [])
+      .map(
+        (rt) => `
+        <path d="${escapeHtml(rt.d)}" fill="none" stroke="${escapeHtml(rt.color || "#B45309")}" stroke-width="${rt.width || 2.8}" stroke-linecap="round" ${
+          rt.dashed ? 'stroke-dasharray="6 4"' : ""
+        } marker-end="url(#${arrowId})" />
+        ${
+          rt.label
+            ? `<text x="${rt.lx}" y="${rt.ly}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${escapeHtml(rt.color || "#B45309")}">${escapeHtml(rt.label)}</text>`
+            : ""
+        }
+      `
+      )
+      .join("");
+
+    const pointsSvg = (data.points || [])
+      .map(
+        (pt, idx) => `
+        <g>
+          <circle cx="${pt.x}" cy="${pt.y}" r="${pt.major ? 10 : 8}" fill="${escapeHtml(pt.color || "#7C4A2D")}" stroke="#FFFFFF" stroke-width="2" />
+          <text x="${pt.x}" y="${pt.y + 3.8}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFFFF">${escapeHtml(pt.num != null ? pt.num : idx + 1)}</text>
+          <text x="${pt.x + (pt.dx || 0)}" y="${pt.y + (pt.dy || -14)}" text-anchor="${pt.anchor || "middle"}" font-size="11.5" font-weight="800" fill="#1E293B" class="bmap-pt-label">${escapeHtml(pt.label)}</text>
+        </g>
+      `
+      )
+      .join("");
+
+    const stopsHtml = (data.stops || [])
+      .map(
+        (s, idx) => `
+        <div class="bmap-stop-card">
+          <span class="bmap-stop-num" style="background:${escapeHtml(s.color || "#7C4A2D")}">${escapeHtml(s.num != null ? s.num : idx + 1)}</span>
+          <div class="bmap-stop-body">
+            <div class="bmap-stop-title">${escapeHtml(s.title)}</div>
+            <div class="bmap-stop-desc">${formatHighlight(s.desc)}</div>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    return `
+      <section class="visual-panel-card">
+        <div class="visual-panel-title">🗺️ ${escapeHtml(data.title)}</div>
+        <p class="visual-panel-sub">${escapeHtml(data.subtitle || "")}</p>
+        <div class="bmap-svg-wrap">
+          <svg viewBox="0 0 640 310" role="img" aria-label="${escapeHtml(data.title)}">
+            <defs>
+              <marker id="${arrowId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C4A2D" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="640" height="310" rx="14" class="bmap-land-bg" />
+            ${waterSvg}
+            ${waterLabelsSvg}
+            ${regionsSvg}
+            ${routesSvg}
+            ${pointsSvg}
+          </svg>
+        </div>
+        ${stopsHtml ? `<div class="bmap-stops-grid">${stopsHtml}</div>` : ""}
+        ${data.note ? `<div class="matrix-note-bar">💡 <strong>地理神學重點：</strong>${escapeHtml(data.note)}</div>` : ""}
+      </section>
+    `;
+  }
+
+  function renderFamilyTree(data) {
+    if (!data) return "";
+
+    const tiersHtml = (data.tiers || [])
+      .map(
+        (tier) => `
+        <div class="ftree-tier">
+          <div class="ftree-tier-head">
+            <span class="ftree-tier-badge" style="background:${escapeHtml(tier.color || "#7C4A2D")}">${escapeHtml(tier.badge)}</span>
+            <span class="ftree-tier-title">${escapeHtml(tier.title)}</span>
+          </div>
+          <div class="ftree-nodes-grid">
+            ${(tier.nodes || [])
+              .map(
+                (n) => `
+              <div class="ftree-node ${n.highlight ? "is-highlight" : ""}">
+                <div class="ftree-node-top">
+                  <span class="ftree-node-name">${escapeHtml(n.name)}</span>
+                  ${n.tag ? `<span class="ftree-node-tag">${escapeHtml(n.tag)}</span>` : ""}
+                </div>
+                ${n.era ? `<div class="ftree-node-era">${escapeHtml(n.era)}</div>` : ""}
+                <div class="ftree-node-desc">${formatHighlight(n.desc)}</div>
+                ${n.verse && window.BibleVerseLinks ? `<div class="ftree-node-verse">${window.BibleVerseLinks.renderBadge(n.verse)}</div>` : ""}
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `
+      )
+      .join('<div class="ftree-connector" aria-hidden="true">▼</div>');
+
+    return `
+      <section class="visual-panel-card">
+        <div class="visual-panel-title">🌳 ${escapeHtml(data.title)}</div>
+        <p class="visual-panel-sub">${escapeHtml(data.subtitle || "")}</p>
+        <div class="ftree-wrap">${tiersHtml}</div>
+        ${data.tip ? `<div class="matrix-note-bar">💡 <strong>防臉盲口訣：</strong>${escapeHtml(data.tip)}</div>` : ""}
+      </section>
+    `;
+  }
+
   function renderTabPanel(tab, helpers) {
     if (!tab) return "";
     if (tab.type === "matrix") return renderMatrix(tab.data, helpers);
@@ -1417,6 +1557,8 @@
     if (tab.type === "clinical") return renderClinicalPanel(tab.data);
     if (tab.type === "theology") return renderTheologyPanel(tab.data);
     if (tab.type === "religion") return renderReligionPanel(tab.data);
+    if (tab.type === "biblemap") return renderBibleMap(tab.data);
+    if (tab.type === "familytree") return renderFamilyTree(tab.data);
     return "";
   }
 
@@ -1432,6 +1574,8 @@
     renderClinicalPanel,
     renderTheologyPanel,
     renderReligionPanel,
+    renderBibleMap,
+    renderFamilyTree,
     renderAcupointMap,
     renderMuscleMap,
     renderTabPanel
