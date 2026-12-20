@@ -76,7 +76,7 @@ window.THEOLOGY_OVERLAY_OT = {
       { word: "יְהוָה יִרְאֶה (YHWH Yireh)", meaning: "耶和華以勒，意為『耶和華必看見／必預備』。" }
     ],
     theologyPoints: [
-      { title: "摩利亞山的替代羔羊（Akedah）", desc: "徹底禁止迦南式人祭，並以山羊羔替代以撒，成為天父預備基督作代贖羔羊的最深預表。" },
+      { title: "摩利亞山的替代公羊（Akedah）", desc: "徹底禁止迦南式人祭，並以公羊替代以撒，成為天父預備基督作代贖羔羊的最深預表。" },
       { title: "神的護理（Providence）", desc: "約瑟生平見證神不製造罪惡，卻能在人的惡意與背叛之上編織救贖美意。" }
     ],
     perspectives: [
@@ -171,7 +171,7 @@ window.THEOLOGY_OVERLAY_OT = {
       { ref: "撒下 7:16", version: "和合本 1919", text: "你的家和你的國必在我面前永遠堅立。你的[[國位也必堅定，直到永遠]]。" }
     ],
     originalTerms: [
-      { word: "מָשִׁיחַ (Mashiach)", meaning: "受膏者／彌賽亞；指受膏膏立的君王，自撒下 7 章起聚焦於大衛家永遠掌權的應許君王。" }
+      { word: "מָשִׁיחַ (Mashiach)", meaning: "受膏者／彌賽亞；指受油膏立的君王，自撒下 7 章起聚焦於大衛家永遠掌權的應許君王。" }
     ],
     theologyPoints: [
       { title: "大衛之約成為新約彌賽亞主軸", desc: "馬太福音開篇『亞伯拉罕的後裔，大衛的子孫，耶穌基督的家譜』，直接把兩大舊約恩約匯聚於基督。" },
@@ -313,7 +313,7 @@ window.THEOLOGY_OVERLAY_OT = {
     ],
     originalTerms: [
       { word: "מָשִׁיחַ (Mashiach)", meaning: "受膏者；賽 45:1 破天荒用於外邦波斯王居魯士，顯明神使用外邦強權成就救贖的主權。" },
-      { word: "שָׂטָן (Ha-Satan)", meaning: "敵對者／控告者；在撒迦利亞書 3 章中仍完全受制於耶和華天庭主權，絕非獨立惡神。" }
+      { word: "הַשָּׂטָן (Ha-Satan)", meaning: "敵對者／控告者；在撒迦利亞書 3 章中仍完全受制於耶和華天庭主權，絕非獨立惡神。" }
     ],
     theologyPoints: [
       { title: "堅守一神主權，拒絕善惡二元論", desc: "面對波斯祆教的光明善神與黑暗惡靈對立，賽 45:7 宣告一切主權唯屬獨一真神。" },

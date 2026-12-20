@@ -314,6 +314,14 @@
       renderWords();
 
       // 3. Render OT -> NT Typology
+      const renderMultiBadges = (raw) =>
+        String(raw || "")
+          .split(";")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .map((r) => (vl ? vl.renderBadge(r) : esc(r)))
+          .join(" ");
+
       document.getElementById("typoList").innerHTML = (db.typology || [])
         .map((t) => `
           <article class="typo-card">
@@ -325,13 +333,13 @@
               <div class="typo-side">
                 <div class="typo-side-label">📜 舊約影兒 / 預表</div>
                 <div class="typo-side-title">${esc(t.otTitle)}</div>
-                <div>${vl ? vl.renderBadge(t.otRef) : esc(t.otRef)}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">${renderMultiBadges(t.otRef)}</div>
               </div>
               <div class="typo-arrow">━━▶</div>
               <div class="typo-side nt">
                 <div class="typo-side-label">✝️ 新約實體 / 應驗</div>
                 <div class="typo-side-title">${esc(t.ntTitle)}</div>
-                <div>${vl ? vl.renderBadge(t.ntRef) : esc(t.ntRef)}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">${renderMultiBadges(t.ntRef)}</div>
               </div>
             </div>
             <div class="typo-insight">💡 ${hl(t.insight)}</div>

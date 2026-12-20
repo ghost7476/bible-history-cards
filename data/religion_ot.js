@@ -37,7 +37,7 @@ window.RELIGION_OVERLAY_OT = {
     polemicComparison: [
       { aspect: "立約責任承擔", otherReligion: "古代近東條約由下位附庸承擔違約被劈開的咒詛。", bibleResponse: "創 15:17 由代表耶和華的火爐火把[[獨自走過肉塊]]，由神單邊承擔違約代價！" }
     ],
-    archaeology: ["[[努茲泥板（Nuzi Tablets）]]與馬里文獻（Mari Letters）證實列祖時代的繼承、收養僕人（以利以謝）與立約習俗高度符合中青銅時代背景。"]
+    archaeology: ["[[馬里文獻（Mari Letters, 中青銅時代）]]與[[努茲泥板（Nuzi Tablets, 晚青銅時代）]]顯示列祖時代的繼承、收養僕人（以利以謝）與立約習俗，與古代近東第二千年紀的文化背景高度呼應。"]
   },
   "PRE-05": {
     religions: ["迦南人祭習俗", "古埃及中王國／喜克索斯時期背景"],
@@ -66,7 +66,7 @@ window.RELIGION_OVERLAY_OT = {
     polemicComparison: [
       { aspect: "法律公平性", otherReligion: "《漢摩拉比法典》按階級量刑：貴族傷平民只罰銀，傷貴族才以眼還眼。", bibleResponse: "摩西律法強調[[單一法律標準]]，保護奴隸、寄居者、孤兒與寡婦的生命尊嚴。" }
     ],
-    archaeology: ["現存羅浮宮的[[漢摩拉比法典玄武岩石柱]]與安納托利亞出土的赫人宗主條約泥板，成為研究舊約律法史的關鍵對照。" ]
+    archaeology: ["現存羅浮宮的[[漢摩拉比法典黑色閃長岩石柱]]與安納托利亞出土的赫人宗主條約泥板，成為研究舊約律法史的關鍵對照。" ]
   },
   "EXO-03": {
     religions: ["古代近東神廟血祭與占卜制度"],
@@ -171,7 +171,7 @@ window.RELIGION_OVERLAY_OT = {
     polemicComparison: [
       { aspect: "歷史由誰決定？", otherReligion: "巴比倫占星術認為帝國興亡寫在星辰宿命與神明喜怒之中。", bibleResponse: "但以理宣告『廢王、立王』的是天上的神（但 2:21），非人手鑿出的神國石頭終將取代所有霸權。" }
     ],
-    archaeology: ["[[拿波尼度圓柱（Nabonidus Cylinder）]]證實新巴比倫末王拿波尼度長年駐守提瑪綠洲，由長子[[伯沙撒]]在巴比倫攝政——完美解釋但以理書 5 章為何伯沙撒只能封但以理作『國中第三』！"]
+    archaeology: ["[[拿波尼度圓柱與拿波尼度編年史（Nabonidus Cylinder & Chronicle）]]證實新巴比倫末王拿波尼度長年駐守提瑪綠洲，由長子[[伯沙撒]]在巴比倫攝政——完美解釋但以理書 5 章為何伯沙撒只能封但以理作『國中第三』！"]
   },
   "EXL-03": {
     religions: ["波斯帝國行省自治與多元宗教寬容政策"],
