@@ -58,7 +58,11 @@
     .bguide-outline-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
     .bguide-outline-title { font-size: 13.5px; font-weight: 800; color: var(--text-main); }
     .bguide-outline-desc { font-size: 12.8px; color: var(--text-sub); line-height: 1.6; }
-    .bguide-themes { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; color: var(--text-main); line-height: 1.6; }
+    .bguide-themes { display: grid; gap: 9px; }
+    .bguide-theme-card { background: var(--note-bg); border-left: 3.5px solid var(--theme-primary); border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; border-radius: 0 10px 10px 0; padding: 10px 13px; }
+    .bguide-theme-title { font-size: 13.5px; font-weight: 900; color: var(--text-main); margin-bottom: 4px; }
+    .bguide-theme-detail { font-size: 12.8px; color: var(--text-sub); line-height: 1.7; }
+    .dark-mode .bguide-theme-card { background: #0F172A; border-color: #334155; border-left-color: #D4A373; }
     .bguide-qa { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #78350F; line-height: 1.65; }
     .bguide-xref { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #1E3A8A; line-height: 1.6; }
     .bguide-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-dashed); }
@@ -250,9 +254,9 @@
 
   <script src="verse_links.js?v=20261220-10"></script>
   <script src="data/reference_db.js?v=20261220-3"></script>
-  <script src="data/book_guides_ot1.js?v=20261220-11"></script>
-  <script src="data/book_guides_ot2.js?v=20261220-11"></script>
-  <script src="data/book_guides_nt.js?v=20261220-11"></script>
+  <script src="data/book_guides_ot1.js?v=20261220-12"></script>
+  <script src="data/book_guides_ot2.js?v=20261220-12"></script>
+  <script src="data/book_guides_nt.js?v=20261220-12"></script>
   <script src="data/maps_and_genealogy.js?v=20261220-9"></script>
   <script src="visuals.js?v=20261220-10"></script>
   <script src="site_ux.js?v=20261220-10"></script>
@@ -408,8 +412,14 @@
               </div>
             </div>
             <div class="bguide-section">
-              <div class="bguide-sec-title">✝️ 本卷核心神學主軸</div>
-              <ul class="bguide-themes">${(g.keyThemes || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+              <div class="bguide-sec-title">✝️ 本卷核心神學主軸（深度闡釋）</div>
+              <div class="bguide-themes">${(g.keyThemes || [])
+                .map((t) =>
+                  typeof t === "string"
+                    ? `<div class="bguide-theme-card"><div class="bguide-theme-title">${esc(t)}</div></div>`
+                    : `<div class="bguide-theme-card"><div class="bguide-theme-title">📌 ${esc(t.title)}</div><div class="bguide-theme-detail">${esc(t.detail)}</div></div>`
+                )
+                .join("")}</div>
             </div>
             <div class="bguide-section">
               <div class="bguide-sec-title">❓ 本卷經典難題與啟導解惑</div>
