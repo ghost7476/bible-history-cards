@@ -297,7 +297,8 @@
       await loadScriptOnce("data/theme_cards.js");
     }
     await Promise.all([
-      window.BIBLE_HISTORY_SCENES ? Promise.resolve() : loadScriptOnce("data/history_scenes.js")
+      window.BIBLE_HISTORY_SCENES ? Promise.resolve() : loadScriptOnce("data/history_scenes.js"),
+      window.BIBLE_STUDY_DB && window.BIBLE_STUDY_DB.hardSayings ? Promise.resolve() : loadScriptOnce("data/study_qa_words.js")
     ]);
 
     searchItems = [];
@@ -331,6 +332,26 @@
         haystack: `${s.id} ${s.title} ${s.summary || ""}`.toLowerCase()
       });
     });
+    (window.BIBLE_STUDY_DB?.hardSayings || []).forEach((qa) => {
+      searchItems.push({
+        type: "study",
+        badge: `❓ 難題 · ${qa.id}`,
+        title: qa.title,
+        sub: qa.takeaway || "",
+        url: `study.html#qa`,
+        haystack: `${qa.id} ${qa.cat} ${qa.title} ${qa.question} ${qa.takeaway}`.toLowerCase()
+      });
+    });
+    (window.BIBLE_STUDY_DB?.wordStudies || []).forEach((w) => {
+      searchItems.push({
+        type: "study",
+        badge: `🔤 原文 · ${w.translit}`,
+        title: `${w.word}（${w.translit} · ${w.zh}）`,
+        sub: w.root || "",
+        url: `study.html#words`,
+        haystack: `${w.word} ${w.translit} ${w.zh} ${w.root} ${w.otUsage} ${w.ntLink}`.toLowerCase()
+      });
+    });
     indexBuilt = true;
   }
 
@@ -353,6 +374,7 @@
           <button class="cmdk-filter" data-filter="eras" type="button">🗺️ 時代主軸</button>
           <button class="cmdk-filter" data-filter="themes" type="button">✝️ 神學與宗教</button>
           <button class="cmdk-filter" data-filter="history" type="button">⚔️ 歷史現場</button>
+          <button class="cmdk-filter" data-filter="study" type="button">📖 啟導本</button>
         </div>
         <div id="cmdkList" class="cmdk-list"></div>
       </div>

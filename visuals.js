@@ -1236,7 +1236,7 @@
                 (v) => `
               <div class="key-verse-item">
                 <div class="key-verse-meta">
-                  <span>${renderVerse(v.ref)}</span>
+                  <span style="display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;">${renderVerse(v.ref)}${window.BibleVerseLinks && window.BibleVerseLinks.renderStudyBadge ? window.BibleVerseLinks.renderStudyBadge(v.ref) : ""}</span>
                   ${v.version ? `<span class="key-verse-version">${escapeHtml(v.version)}</span>` : ""}
                 </div>
                 <div class="key-verse-text">${formatHighlight(v.text)}</div>

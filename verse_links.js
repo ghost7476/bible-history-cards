@@ -150,6 +150,20 @@
     return `https://bible.fhl.net/new/read.php?VERSION1=unv&TABFLAG=1&chineses=${encodeURIComponent(book.fhl)}&chap=${chap}&submit1=${encodeURIComponent("閱讀")}${anchor}`;
   }
 
+  // Deep Study Mode: opens FHL with Strong's Hebrew/Greek numbers + KJV parallel text
+  function buildStudyUrl(refStr) {
+    const parsed = parseRef(refStr);
+    if (!parsed) return buildUrl(refStr, "fhl");
+    const { book, chap, verseStart } = parsed;
+    const anchor = verseStart ? `#${verseStart}` : "";
+    return `https://bible.fhl.net/new/read.php?VERSION1=unv&VERSION2=kjv&strongflag=1&TABFLAG=1&chineses=${encodeURIComponent(book.fhl)}&chap=${chap}&submit1=${encodeURIComponent("閱讀")}${anchor}`;
+  }
+
+  function renderStudyBadge(refStr) {
+    const url = buildStudyUrl(refStr);
+    return `<a class="verse-link-badge study-orig-badge" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="開啟信望愛原文編號（Strong's）＋雙語對照深度研讀：${escapeHtml(refStr)}">🔎 原文編號 ↗</a>`;
+  }
+
   function renderBadge(refStr) {
     const provider = getProvider();
     const url = buildUrl(refStr, provider);
@@ -180,7 +194,9 @@
     getProvider,
     setProvider,
     buildUrl,
+    buildStudyUrl,
     renderBadge,
+    renderStudyBadge,
     renderBadgeList,
     refreshAllLinks,
     PROVIDER_LABELS

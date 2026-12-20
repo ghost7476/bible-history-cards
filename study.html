@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>啟導本深度研讀室｜難題 Q&amp;A・原文詞典・跨約預表・考古館</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#7C4A2D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261220-10" />
+  <link rel="stylesheet" href="visuals.css?v=20261220-10" />
+  <link rel="stylesheet" href="site_ux.css?v=20261220-10" />
+  <style>
+    .study-shell { max-width: 1080px; margin: 18px auto 56px; padding: 0 16px; }
+    .study-panel { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 16px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .study-pane { display: none; }
+    .study-pane.active { display: block; }
+    .study-head { margin-bottom: 14px; }
+    .study-title { font-size: 1.35rem; font-weight: 900; color: var(--theme-primary); }
+    .study-sub { font-size: 0.92rem; color: var(--text-sub); margin-top: 4px; line-height: 1.65; }
+    .study-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+    .study-search { flex: 1; min-width: 220px; height: 36px; border-radius: 10px; border: 1px solid #CBD5E1; padding: 0 12px; font-size: 13.5px; background: var(--bg-card); color: var(--text-main); }
+    .study-chip { padding: 5px 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .study-chip.active { background: var(--theme-primary); color: #fff; border-color: var(--theme-primary); }
+
+    /* QA Cards */
+    .qa-list { display: grid; gap: 14px; }
+    .qa-card { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px 18px; }
+    .qa-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .qa-id { font-size: 11.5px; font-weight: 900; color: #64748B; }
+    .qa-cat { font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; color: #7C4A2D; background: #FDF6EE; border: 1px solid #E2BE9B; }
+    .qa-title { font-size: 1.08rem; font-weight: 900; color: var(--text-main); margin: 4px 0 8px; line-height: 1.4; }
+    .qa-question { font-size: 13.5px; color: var(--text-sub); background: rgba(124, 74, 45, 0.05); border-left: 3px solid var(--theme-primary); padding: 8px 12px; border-radius: 0 8px 8px 0; margin-bottom: 10px; line-height: 1.65; }
+    .qa-views { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 10px 0; }
+    .qa-view-box { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; }
+    .qa-view-label { font-size: 12px; font-weight: 800; color: #1E3A8A; margin-bottom: 4px; }
+    .qa-view-text { font-size: 13px; color: #334155; line-height: 1.65; }
+    .qa-takeaway { font-size: 13px; font-weight: 700; color: #15803D; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 9px; padding: 8px 12px; line-height: 1.6; }
+    .qa-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+
+    /* Word Study Grid */
+    .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .word-card { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 14px; padding: 15px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .word-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .word-orig { font-size: 1.45rem; font-weight: 900; color: var(--theme-primary); line-height: 1.2; }
+    .word-translit { font-size: 13px; font-weight: 800; color: var(--text-main); }
+    .word-lang-pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8; }
+    .word-lang-pill.heb { background: #FFF7ED; color: #9A3412; }
+    .word-root { font-size: 12.5px; font-weight: 700; color: var(--text-sub); }
+    .word-row { font-size: 12.8px; color: var(--text-main); line-height: 1.6; }
+    .word-blindspot { font-size: 12.5px; color: #991B1B; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 8px; padding: 7px 10px; line-height: 1.55; }
+    .word-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+
+    /* Typology List */
+    .typo-list { display: grid; gap: 12px; }
+    .typo-card { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 16px; }
+    .typo-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin: 8px 0; }
+    .typo-side { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; }
+    .typo-side.nt { border-color: #FDA4AF; background: #FFF1F2; }
+    .typo-side-label { font-size: 11px; font-weight: 800; color: #64748B; margin-bottom: 3px; }
+    .typo-side-title { font-size: 14px; font-weight: 900; color: #1E293B; margin-bottom: 6px; }
+    .typo-arrow { font-size: 18px; font-weight: 900; color: var(--theme-primary); text-align: center; }
+    .typo-insight { font-size: 13px; color: var(--text-sub); line-height: 1.65; }
+
+    /* Archaeology Grid */
+    .arch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .arch-card { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 14px; padding: 15px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .arch-name { font-size: 1.02rem; font-weight: 900; color: var(--text-main); }
+    .arch-meta { font-size: 12px; font-weight: 700; color: var(--theme-primary); }
+    .arch-text { font-size: 13px; color: var(--text-sub); line-height: 1.6; }
+    .arch-sig { font-size: 12.8px; color: #1E3A8A; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 8px 10px; line-height: 1.55; }
+
+    /* Dark Mode */
+    .dark-mode .study-panel, .dark-mode .qa-card, .dark-mode .word-card, .dark-mode .typo-card, .dark-mode .arch-card { background: #1E293B; border-color: #334155; }
+    .dark-mode .qa-view-box, .dark-mode .typo-side { background: #0F172A; border-color: #334155; }
+    .dark-mode .typo-side.nt { background: rgba(159, 18, 57, 0.16); border-color: #9F1239; }
+    .dark-mode .qa-view-label, .dark-mode .arch-sig { color: #93C5FD; }
+    .dark-mode .arch-sig { background: rgba(29, 78, 216, 0.18); border-color: #1D4ED8; }
+    .dark-mode .qa-view-text, .dark-mode .typo-side-title, .dark-mode .word-row { color: #E2E8F0; }
+    .dark-mode .qa-takeaway { background: rgba(21, 128, 61, 0.16); border-color: #15803D; color: #86EFAC; }
+    .dark-mode .word-blindspot { background: rgba(185, 28, 28, 0.16); border-color: #991B1B; color: #FCA5A5; }
+    .dark-mode .study-chip { background: #0F172A; color: #CBD5E1; border-color: #475569; }
+    .dark-mode .study-search { background: #0F172A; color: #F1F5F9; border-color: #475569; }
+
+    @media (max-width: 760px) {
+      .study-shell { padding: 0 10px; margin-top: 12px; }
+      .study-panel { padding: 16px 12px; border-radius: 14px; }
+      .study-title { font-size: 1.15rem; }
+      .qa-views, .word-grid, .arch-grid { grid-template-columns: 1fr; }
+      .typo-pair { grid-template-columns: 1fr; gap: 6px; }
+      .typo-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="啟導本研讀室工具列">
+    <div class="toolbar-inner">
+      <div class="toolbar-row-top">
+        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn" href="https://ghost7476.github.io/" title="返回心智圖學習基地首頁">🏠 首頁</a>
+          <a class="nav-link-btn" href="index.html">🗺️ 時代主軸</a>
+          <a class="nav-link-btn" href="themes.html">✝️ 神學與宗教</a>
+          <a class="nav-link-btn" href="history.html">⚔️ 歷史現場</a>
+          <a class="nav-link-btn active-page" href="study.html">📖 啟導本</a>
+          <a class="nav-link-btn" href="reference.html">📜 年表與速查</a>
+        </div>
+        <div class="toolbar-actions">
+          <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
+        </div>
+      </div>
+
+      <div class="species-filter-row" role="tablist" aria-label="啟導本研讀模組切換">
+        <span class="species-row-label">📖 深度研讀：</span>
+        <button class="level-tab active" data-study-tab="qa" type="button">❓ 經典難題 Q&amp;A（16）</button>
+        <button class="level-tab" data-study-tab="words" type="button">🔤 原文神學詞典（20）</button>
+        <button class="level-tab" data-study-tab="typology" type="button">🔗 舊約預表 → 新約（15）</button>
+        <button class="level-tab" data-study-tab="archaeology" type="button">🏺 考古文物館（12）</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="med-disclaimer-bar" role="note">
+    <span>🔎 <strong>啟導本深度模式：</strong>所有經文皆支援一鍵開啟<strong>「原文編號（Strong's）＋中英對照」</strong>（信望愛 FHL），直球解析經典難題、字根演變、跨約預表與博物館級考古證據。</span>
+  </div>
+
+  <main class="study-shell">
+    <!-- Pane 1: Hard Sayings Q&A -->
+    <section class="study-panel study-pane active" data-study-pane="qa">
+      <div class="study-head">
+        <div class="study-title">❓ 聖經經典難題 Q&amp;A（Hard Sayings &amp; 張力解析）</div>
+        <div class="study-sub">直球面對讀經最常卡關的 16 個文本、倫理、神學與歷史難題，客觀並列主流解經學派與傳統視角。</div>
+      </div>
+      <div class="study-filter-bar">
+        <input id="qaSearch" class="study-search" type="search" placeholder="搜尋難題關鍵字（如：法老、赫倫、復活、雅各、預定論、死海古卷、73卷）..." />
+        <button class="study-chip active" data-qa-cat="ALL" type="button">全部（16）</button>
+        <button class="study-chip" data-qa-cat="文本張力" type="button">文本張力</button>
+        <button class="study-chip" data-qa-cat="倫理神學" type="button">倫理神學</button>
+        <button class="study-chip" data-qa-cat="神學爭論" type="button">神學爭論</button>
+        <button class="study-chip" data-qa-cat="歷史考古" type="button">歷史考古</button>
+      </div>
+      <div id="qaList" class="qa-list"></div>
+    </section>
+
+    <!-- Pane 2: Original Word Study -->
+    <section class="study-panel study-pane" data-study-pane="words">
+      <div class="study-head">
+        <div class="study-title">🔤 希伯來文／希臘文核心神學詞典（Word Study）</div>
+        <div class="study-sub">掌握 20 個貫穿新舊約的核心原文字根，破除中文翻譯常見盲點，點「🔎 原文編號」可直達信望愛 Strong's 逐字分析。</div>
+      </div>
+      <div class="study-filter-bar">
+        <input id="wordSearch" class="study-search" type="search" placeholder="搜尋原文、音譯或中文（如：Hesed、Shalom、Logos、Agape、恩典、悔改）..." />
+        <button class="study-chip active" data-word-lang="ALL" type="button">全部（20）</button>
+        <button class="study-chip" data-word-lang="HEB" type="button">舊約希伯來文（10）</button>
+        <button class="study-chip" data-word-lang="GRK" type="button">新約希臘文（10）</button>
+      </div>
+      <div id="wordGrid" class="word-grid"></div>
+    </section>
+
+    <!-- Pane 3: OT -> NT Typology -->
+    <section class="study-panel study-pane" data-study-pane="typology">
+      <div class="study-head">
+        <div class="study-title">🔗 舊約預表 → 新約應驗深度對照（Typology）</div>
+        <div class="study-sub">看見 66 卷書橫跨 1,500 年如何用 15 組驚人的『舊約影兒 → 新約實體』交織成同一個連貫的救贖故事。</div>
+      </div>
+      <div id="typoList" class="typo-list"></div>
+    </section>
+
+    <!-- Pane 4: Archaeology Museum -->
+    <section class="study-panel study-pane" data-study-pane="archaeology">
+      <div class="study-head">
+        <div class="study-title">🏺 聖經考古博物館（12 件世界級一級文物）</div>
+        <div class="study-sub">集結大英博物館、羅浮宮、以色列博物館與羅馬古廣場的 12 件關鍵實物遺存，對照聖經歷史座標。</div>
+      </div>
+      <div id="archGrid" class="arch-grid"></div>
+    </section>
+  </main>
+
+  <script src="verse_links.js?v=20261220-10"></script>
+  <script src="data/study_qa_words.js?v=20261220-10"></script>
+  <script src="data/study_typo_arch.js?v=20261220-10"></script>
+  <script src="site_ux.js?v=20261220-10"></script>
+  <script>
+    (() => {
+      const db = window.BIBLE_STUDY_DB || {};
+      const vl = window.BibleVerseLinks;
+      const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const hl = (s) => esc(s).replace(/\[\[(.+?)\]\]/g, `<mark class="grammar-hl">$1</mark>`);
+
+      // Tab switcher (supports #qa / #words / #typology / #archaeology)
+      const tabs = document.querySelectorAll("[data-study-tab]");
+      const panes = document.querySelectorAll("[data-study-pane]");
+      function activateTab(id) {
+        tabs.forEach((b) => b.classList.toggle("active", b.dataset.studyTab === id));
+        panes.forEach((p) => p.classList.toggle("active", p.dataset.studyPane === id));
+      }
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activateTab(btn.dataset.studyTab);
+          history.replaceState(null, "", `#${btn.dataset.studyTab}`);
+        });
+      });
+      const initHash = window.location.hash.replace(/^#/, "");
+      if (["qa", "words", "typology", "archaeology"].includes(initHash)) {
+        activateTab(initHash);
+      }
+
+      // 1. Render Hard Sayings Q&A
+      let qaCat = "ALL";
+      let qaQ = "";
+      const qaListEl = document.getElementById("qaList");
+      function renderQa() {
+        const q = qaQ.trim().toLowerCase();
+        const items = (db.hardSayings || []).filter((it) => {
+          if (qaCat !== "ALL" && it.cat !== qaCat) return false;
+          if (!q) return true;
+          return `${it.id} ${it.cat} ${it.title} ${it.question} ${it.takeaway} ${(it.verses || []).join(" ")} ${it.views.map((v) => v.label + v.text).join(" ")}`.toLowerCase().includes(q);
+        });
+        qaListEl.innerHTML = items
+          .map((it) => {
+            const verseBtns = (it.verses || [])
+              .map((ref) => (vl ? vl.renderBadge(ref) : esc(ref)))
+              .join("");
+            const origBtn = it.verses && it.verses[0] && vl ? vl.renderStudyBadge(it.verses[0]) : "";
+            return `
+              <article class="qa-card" id="${esc(it.id)}">
+                <div class="qa-top">
+                  <span class="qa-id">${esc(it.id)}</span>
+                  <span class="qa-cat">${esc(it.cat)}</span>
+                </div>
+                <h2 class="qa-title">${esc(it.title)}</h2>
+                <div class="qa-question"><strong>問題焦點：</strong>${esc(it.question)}</div>
+                <div class="qa-views">
+                  ${it.views
+                    .map(
+                      (v) => `
+                    <div class="qa-view-box">
+                      <div class="qa-view-label">📌 ${esc(v.label)}</div>
+                      <div class="qa-view-text">${hl(v.text)}</div>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+                <div class="qa-takeaway">💡 啟導總結：${hl(it.takeaway)}</div>
+                <div class="qa-footer">
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">${verseBtns}${origBtn}</div>
+                  ${it.relatedLink ? `<a class="related-rel-chip" href="${esc(it.relatedLink)}">→ 查看連動時代／神學圖卡</a>` : ""}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+      document.getElementById("qaSearch").addEventListener("input", (e) => {
+        qaQ = e.target.value;
+        renderQa();
+      });
+      document.querySelectorAll("[data-qa-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          qaCat = btn.dataset.qaCat;
+          document.querySelectorAll("[data-qa-cat]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderQa();
+        });
+      });
+      renderQa();
+
+      // 2. Render Original Word Studies
+      let wordLang = "ALL";
+      let wordQ = "";
+      const wordGridEl = document.getElementById("wordGrid");
+      function renderWords() {
+        const q = wordQ.trim().toLowerCase();
+        const items = (db.wordStudies || []).filter((w) => {
+          if (wordLang !== "ALL" && w.lang !== wordLang) return false;
+          if (!q) return true;
+          return `${w.word} ${w.translit} ${w.zh} ${w.root} ${w.otUsage} ${w.ntLink} ${w.blindspot}`.toLowerCase().includes(q);
+        });
+        wordGridEl.innerHTML = items
+          .map((w) => `
+            <article class="word-card">
+              <div class="word-head">
+                <div>
+                  <div class="word-orig">${esc(w.word)}</div>
+                  <div class="word-translit">${esc(w.translit)} · ${esc(w.zh)}</div>
+                </div>
+                <span class="word-lang-pill ${w.lang === "HEB" ? "heb" : ""}">${w.lang === "HEB" ? "希伯來文" : "希臘文"}</span>
+              </div>
+              <div class="word-root">🌱 字根原意：${esc(w.root)}</div>
+              <div class="word-row"><strong>舊約脈絡：</strong>${hl(w.otUsage)}</div>
+              <div class="word-row"><strong>新約昇華：</strong>${hl(w.ntLink)}</div>
+              <div class="word-blindspot">⚠️ <strong>翻譯盲點：</strong>${hl(w.blindspot)}</div>
+              <div class="word-links">
+                ${vl ? vl.renderBadge(w.ref) + vl.renderStudyBadge(w.ref) : esc(w.ref)}
+              </div>
+            </article>
+          `)
+          .join("");
+      }
+      document.getElementById("wordSearch").addEventListener("input", (e) => {
+        wordQ = e.target.value;
+        renderWords();
+      });
+      document.querySelectorAll("[data-word-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          wordLang = btn.dataset.wordLang;
+          document.querySelectorAll("[data-word-lang]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderWords();
+        });
+      });
+      renderWords();
+
+      // 3. Render OT -> NT Typology
+      document.getElementById("typoList").innerHTML = (db.typology || [])
+        .map((t) => `
+          <article class="typo-card">
+            <div class="qa-top">
+              <span class="qa-id">TYP-${String(t.num).padStart(2, "0")}</span>
+              <span class="qa-cat">${esc(t.category)}</span>
+            </div>
+            <div class="typo-pair">
+              <div class="typo-side">
+                <div class="typo-side-label">📜 舊約影兒 / 預表</div>
+                <div class="typo-side-title">${esc(t.otTitle)}</div>
+                <div>${vl ? vl.renderBadge(t.otRef) : esc(t.otRef)}</div>
+              </div>
+              <div class="typo-arrow">━━▶</div>
+              <div class="typo-side nt">
+                <div class="typo-side-label">✝️ 新約實體 / 應驗</div>
+                <div class="typo-side-title">${esc(t.ntTitle)}</div>
+                <div>${vl ? vl.renderBadge(t.ntRef) : esc(t.ntRef)}</div>
+              </div>
+            </div>
+            <div class="typo-insight">💡 ${hl(t.insight)}</div>
+          </article>
+        `)
+        .join("");
+
+      // 4. Render Archaeology Museum
+      document.getElementById("archGrid").innerHTML = (db.archaeology || [])
+        .map((a) => `
+          <article class="arch-card">
+            <div class="qa-top">
+              <span class="qa-id">${esc(a.id)}</span>
+              <span class="era-range-pill">⏳ ${esc(a.year)}</span>
+            </div>
+            <div class="arch-name">${esc(a.name)}</div>
+            <div class="arch-meta">🏛️ 館藏／地點：${esc(a.museum)}</div>
+            <div class="arch-text">${hl(a.summary)}</div>
+            <div class="arch-sig">🔎 <strong>聖經印證意義：</strong>${hl(a.significance)}</div>
+            <div class="word-links">
+              ${vl ? vl.renderBadge(a.ref) : esc(a.ref)}
+              <a class="related-rel-chip" href="${esc(a.cardLink)}">→ 對應時代圖卡</a>
+            </div>
+          </article>
+        `)
+        .join("");
+
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+    })();
+  </script>
+</body>
+</html>
