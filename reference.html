@@ -40,7 +40,32 @@
     .book-cat-pill.nt { background: #FEF2F2; color: #9F1239; }
     .book-meta { font-size: 12px; color: var(--text-sub); font-weight: 600; }
     .book-theme { font-size: 13px; color: var(--text-main); line-height: 1.55; flex: 1; }
-    .book-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .book-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .book-study-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--theme-primary); background: var(--theme-primary); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; transition: opacity 0.15s ease; }
+    .book-study-btn:hover { opacity: 0.88; }
+    /* Book Study Modal */
+    .bguide-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 120; display: none; align-items: center; justify-content: center; padding: 14px; backdrop-filter: blur(4px); }
+    .bguide-backdrop.open { display: flex; }
+    .bguide-modal { width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 18px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28); }
+    .bguide-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--border-dashed); padding-bottom: 12px; margin-bottom: 14px; }
+    .bguide-title { font-size: 1.35rem; font-weight: 900; color: var(--theme-primary); }
+    .bguide-meta { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; line-height: 1.6; }
+    .bguide-close { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #CBD5E1; background: var(--note-bg); color: var(--text-main); font-size: 16px; font-weight: 900; cursor: pointer; }
+    .bguide-section { margin-bottom: 14px; }
+    .bguide-sec-title { font-size: 13.5px; font-weight: 900; color: var(--theme-primary); margin-bottom: 8px; }
+    .bguide-outline { display: grid; gap: 8px; }
+    .bguide-outline-item { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; }
+    .bguide-outline-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .bguide-outline-title { font-size: 13.5px; font-weight: 800; color: var(--text-main); }
+    .bguide-outline-desc { font-size: 12.8px; color: var(--text-sub); line-height: 1.6; }
+    .bguide-themes { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; color: var(--text-main); line-height: 1.6; }
+    .bguide-qa { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #78350F; line-height: 1.65; }
+    .bguide-xref { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #1E3A8A; line-height: 1.6; }
+    .bguide-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-dashed); }
+    .dark-mode .bguide-modal, .dark-mode .bguide-outline-item { background: #1E293B; border-color: #334155; }
+    .dark-mode .bguide-qa { background: rgba(180, 83, 9, 0.18); border-color: #B45309; color: #FDE68A; }
+    .dark-mode .bguide-xref { background: rgba(29, 78, 216, 0.18); border-color: #1D4ED8; color: #BFDBFE; }
+    @media (max-width: 760px) { .bguide-modal { padding: 16px 14px; max-height: 92vh; } }
     .ref-tab-pane { display: none; }
     .ref-tab-pane.active { display: block; }
     .dark-mode .ref-panel, .dark-mode .book-card { background: #1E293B; border-color: #334155; }
@@ -150,8 +175,8 @@
     <section class="ref-panel ref-tab-pane" data-ref-pane="books">
       <div class="ref-head">
         <div>
-          <div class="ref-title">📚 聖經 66 卷書鳥瞰與外連速查</div>
-          <div class="ref-sub">點擊任一書卷的「📖 讀經」按鈕，即可依右上角設定開啟信望愛 FHL / YouVersion / BibleGateway。</div>
+          <div class="ref-title">📚 聖經 66 卷書啟導本精讀與外連速查</div>
+          <div class="ref-sub">點擊任一書卷的「📖 啟導本精讀」可展開完整作者背景、全卷分段大綱（含原文編號直達）、神學核心與經典難題解惑！</div>
         </div>
       </div>
       <div class="ref-filter-bar">
@@ -219,8 +244,15 @@
     </section>
   </main>
 
+  <div id="bguideBackdrop" class="bguide-backdrop" role="dialog" aria-modal="true" aria-label="書卷啟導本精讀">
+    <div class="bguide-modal" id="bguideModal"></div>
+  </div>
+
   <script src="verse_links.js?v=20261220-10"></script>
   <script src="data/reference_db.js?v=20261220-3"></script>
+  <script src="data/book_guides_ot1.js?v=20261220-11"></script>
+  <script src="data/book_guides_ot2.js?v=20261220-11"></script>
+  <script src="data/book_guides_nt.js?v=20261220-11"></script>
   <script src="data/maps_and_genealogy.js?v=20261220-9"></script>
   <script src="visuals.js?v=20261220-10"></script>
   <script src="site_ux.js?v=20261220-10"></script>
@@ -229,16 +261,23 @@
       const db = window.BIBLE_REFERENCE_DB || {};
       const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-      // Top reference tab switching
+      // Top reference tab switching (supports #timeline / #maps / #genealogy / #kings / #books / #matrix)
       const refTabs = document.querySelectorAll("[data-ref-tab]");
       const refPanes = document.querySelectorAll("[data-ref-pane]");
+      function activateRefTab(target) {
+        refTabs.forEach((b) => b.classList.toggle("active", b.dataset.refTab === target));
+        refPanes.forEach((p) => p.classList.toggle("active", p.dataset.refPane === target));
+      }
       refTabs.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const target = btn.dataset.refTab;
-          refTabs.forEach((b) => b.classList.toggle("active", b === btn));
-          refPanes.forEach((p) => p.classList.toggle("active", p.dataset.refPane === target));
+          activateRefTab(btn.dataset.refTab);
+          history.replaceState(null, "", `#${btn.dataset.refTab}`);
         });
       });
+      const initRefHash = window.location.hash.replace(/^#/, "");
+      if (["timeline", "maps", "genealogy", "kings", "books", "matrix"].includes(initRefHash)) {
+        activateRefTab(initRefHash);
+      }
 
       // 1. Render Timeline
       let timelineEra = "ALL";
@@ -311,6 +350,7 @@
                 <div class="book-meta">🏛️ 背景：${esc(b.empire)}</div>
                 <div class="book-theme">${esc(b.theme)}</div>
                 <div class="book-actions">
+                  <button class="book-study-btn" data-open-book="${esc(b.abbr)}" type="button">📖 啟導本精讀</button>
                   <span>${verseBadge}</span>
                   <a class="ref-jump-link" href="index.html#${esc(b.era)}">→ 時代圖卡</a>
                 </div>
@@ -318,7 +358,88 @@
             `;
           })
           .join("");
+        booksGrid.querySelectorAll("[data-open-book]").forEach((btn) => {
+          btn.addEventListener("click", () => openBookGuide(btn.dataset.openBook));
+        });
       }
+
+      const bguideBackdrop = document.getElementById("bguideBackdrop");
+      const bguideModal = document.getElementById("bguideModal");
+      function openBookGuide(abbr) {
+        const allBooks = db.books66 || [];
+        const idx = allBooks.findIndex((x) => x.abbr === abbr);
+        if (idx < 0) return;
+        const b = allBooks[idx];
+        const g = (window.BIBLE_BOOK_GUIDES || {})[abbr];
+        const vl = window.BibleVerseLinks;
+        const prevB = idx > 0 ? allBooks[idx - 1] : null;
+        const nextB = idx < allBooks.length - 1 ? allBooks[idx + 1] : null;
+
+        bguideModal.innerHTML = `
+          <div class="bguide-head">
+            <div>
+              <div class="bguide-title">${b.num}. ${esc(b.name)}（${esc(b.abbr)}）· 啟導本精讀</div>
+              <div class="bguide-meta">
+                <div><strong>📂 分類：</strong>${esc(b.cat)} ｜ <strong>🏛️ 時代背景：</strong>${esc(b.empire)}</div>
+                ${g ? `<div><strong>✍️ 作者：</strong>${esc(g.author)}</div><div><strong>⏳ 年代：</strong>${esc(g.date)}</div>` : ""}
+              </div>
+            </div>
+            <button id="bguideCloseBtn" class="bguide-close" type="button" aria-label="關閉">✕</button>
+          </div>
+          ${
+            g
+              ? `
+            <div class="bguide-section">
+              <div class="bguide-sec-title">📑 全卷分段大綱（點擊經文可讀整段或開原文編號）</div>
+              <div class="bguide-outline">
+                ${(g.outline || [])
+                  .map(
+                    (o) => `
+                  <div class="bguide-outline-item">
+                    <div class="bguide-outline-top">
+                      <span class="bguide-outline-title">${esc(o.title)}</span>
+                      <span style="display:inline-flex;gap:5px;flex-wrap:wrap;">${vl ? vl.renderBadge(o.range) + vl.renderStudyBadge(o.range) : esc(o.range)}</span>
+                    </div>
+                    <div class="bguide-outline-desc">${esc(o.desc)}</div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+            <div class="bguide-section">
+              <div class="bguide-sec-title">✝️ 本卷核心神學主軸</div>
+              <ul class="bguide-themes">${(g.keyThemes || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+            </div>
+            <div class="bguide-section">
+              <div class="bguide-sec-title">❓ 本卷經典難題與啟導解惑</div>
+              <div class="bguide-qa">${esc(g.keyQuestion)}</div>
+            </div>
+            <div class="bguide-section">
+              <div class="bguide-sec-title">🔗 跨卷互文呼應</div>
+              <div class="bguide-xref">${esc(g.crossRef)}</div>
+            </div>
+          `
+              : `<p>${esc(b.theme)}</p>`
+          }
+          <div class="bguide-nav">
+            <div>${prevB ? `<button class="ref-chip" data-jump-book="${esc(prevB.abbr)}" type="button">← 上一卷：${esc(prevB.name)}</button>` : ""}</div>
+            <a class="ref-jump-link" href="index.html#${esc(b.era)}">🗺️ 前往所屬時代心智圖 →</a>
+            <div>${nextB ? `<button class="ref-chip" data-jump-book="${esc(nextB.abbr)}" type="button">下一卷：${esc(nextB.name)} →</button>` : ""}</div>
+          </div>
+        `;
+        bguideBackdrop.classList.add("open");
+        document.getElementById("bguideCloseBtn").addEventListener("click", () => bguideBackdrop.classList.remove("open"));
+        bguideModal.querySelectorAll("[data-jump-book]").forEach((btn) => {
+          btn.addEventListener("click", () => openBookGuide(btn.dataset.jumpBook));
+        });
+      }
+      bguideBackdrop.addEventListener("click", (e) => {
+        if (e.target === bguideBackdrop) bguideBackdrop.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") bguideBackdrop.classList.remove("open");
+      });
       document.getElementById("bookSearch").addEventListener("input", (e) => {
         bookQuery = e.target.value;
         renderBooks();
