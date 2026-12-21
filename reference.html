@@ -72,6 +72,48 @@
     @media (max-width: 760px) { .bguide-modal { padding: 16px 14px; max-height: 92vh; } }
     .ref-tab-pane { display: none; }
     .ref-tab-pane.active { display: block; }
+    /* People Era Chart, SVG Genealogy & Character Atlas */
+    .pa-section { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px dashed var(--border-dashed); }
+    .pa-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .pa-sec-title { font-size: 1.12rem; font-weight: 900; color: var(--theme-primary); margin-bottom: 4px; }
+    .pa-sec-sub { font-size: 0.88rem; color: var(--text-sub); margin-bottom: 12px; line-height: 1.6; }
+    .pa-swimlanes { display: grid; gap: 10px; }
+    .pa-lane { background: var(--note-bg); border: 1px solid #E2E8F0; border-left: 5px solid var(--lane-color, #7C4A2D); border-radius: 12px; padding: 12px 14px; }
+    .pa-lane-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .pa-lane-badge { font-size: 11.5px; font-weight: 900; padding: 2px 9px; border-radius: 999px; color: #fff; background: var(--lane-color, #7C4A2D); }
+    .pa-lane-range { font-size: 12px; font-weight: 800; color: var(--text-main); }
+    .pa-lane-sum { font-size: 12.4px; color: var(--text-sub); margin-bottom: 9px; line-height: 1.55; }
+    .pa-lane-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pa-person-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #1E293B; font-size: 12.2px; font-weight: 700; cursor: pointer; transition: all 0.14s ease; }
+    .pa-person-pill:hover { border-color: var(--lane-color, #7C4A2D); color: var(--lane-color, #7C4A2D); transform: translateY(-1px); }
+    .pa-person-pill.active { background: var(--lane-color, #7C4A2D); color: #fff; border-color: var(--lane-color, #7C4A2D); }
+    .pa-detail-box { margin-top: 12px; background: #FFFDF9; border: 1.5px solid var(--theme-primary); border-radius: 12px; padding: 14px 16px; box-shadow: 0 4px 14px rgba(124, 74, 45, 0.08); }
+    .pa-detail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .pa-detail-name { font-size: 1.08rem; font-weight: 900; color: var(--theme-primary); }
+    .pa-detail-en { font-size: 12.5px; color: var(--text-sub); font-weight: 700; }
+    .pa-detail-rel { font-size: 12.6px; font-weight: 800; color: #1E3A8A; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 6px 10px; margin: 7px 0; line-height: 1.55; }
+    .pa-detail-bio { font-size: 13.2px; color: var(--text-main); line-height: 1.65; margin-bottom: 8px; }
+    .pa-svg-card { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px; }
+    .pa-svg-title { font-size: 1.06rem; font-weight: 900; color: var(--text-main); margin-bottom: 4px; }
+    .pa-svg-sub { font-size: 12.6px; color: var(--text-sub); margin-bottom: 12px; line-height: 1.55; }
+    .pa-svg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px; }
+    .pa-svg-scroll svg { display: block; width: 100%; min-width: 740px; height: auto; }
+    .pa-svg-note { margin-top: 10px; font-size: 12.8px; color: #166534; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 9px; padding: 8px 12px; line-height: 1.6; }
+    .pa-dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .pa-dir-card { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 6px; }
+    .pa-dir-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .pa-dir-name { font-size: 15px; font-weight: 900; color: var(--text-main); }
+    .pa-dir-en { font-size: 11.5px; color: var(--text-sub); font-weight: 600; }
+    .pa-dir-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.8px; font-weight: 700; color: var(--text-sub); }
+    .pa-dir-rel { font-size: 12.2px; color: #1E3A8A; background: #EFF6FF; border-radius: 7px; padding: 5px 9px; line-height: 1.5; font-weight: 700; }
+    .pa-dir-bio { font-size: 12.8px; color: var(--text-main); line-height: 1.6; flex: 1; }
+    .dark-mode .pa-lane, .dark-mode .pa-svg-card, .dark-mode .pa-dir-card { background: #1E293B; border-color: #334155; }
+    .dark-mode .pa-person-pill { background: #0F172A; color: #E2E8F0; border-color: #475569; }
+    .dark-mode .pa-detail-box { background: #0F172A; border-color: #D97706; }
+    .dark-mode .pa-detail-rel, .dark-mode .pa-dir-rel { background: rgba(29, 78, 216, 0.18); border-color: #1D4ED8; color: #BFDBFE; }
+    .dark-mode .pa-svg-scroll { background: #0F172A; border-color: #334155; }
+    .dark-mode .pa-svg-note { background: rgba(21, 128, 61, 0.16); border-color: #15803D; color: #86EFAC; }
+    @media (max-width: 760px) { .pa-dir-grid { grid-template-columns: 1fr; } }
     .dark-mode .ref-panel, .dark-mode .book-card { background: #1E293B; border-color: #334155; }
     .dark-mode .ref-table th { background: #0F172A; color: #F1F5F9; }
     .dark-mode .ref-table th, .dark-mode .ref-table td { border-color: #334155; color: #E2E8F0; }
@@ -108,7 +150,7 @@
         <span class="species-row-label">🧰 速查工具：</span>
         <button class="level-tab active" data-ref-tab="timeline" type="button">⏳ 三軌歷史大年表</button>
         <button class="level-tab" data-ref-tab="maps" type="button">🗺️ 聖經地理路線（6）</button>
-        <button class="level-tab" data-ref-tab="genealogy" type="button">🌳 家譜與防臉盲（3）</button>
+        <button class="level-tab" data-ref-tab="genealogy" type="button">🌳 人物年代與族譜</button>
         <button class="level-tab" data-ref-tab="kings" type="button">👑 南北國列王 × 先知</button>
         <button class="level-tab" data-ref-tab="books" type="button">📚 聖經 66 卷書總覽</button>
         <button class="level-tab" data-ref-tab="matrix" type="button">🏛️ 跨宗教觀念矩陣</button>
@@ -236,16 +278,54 @@
       <div id="mapRenderSlot"></div>
     </section>
 
-    <!-- Tab 6: Genealogy & Anti-Confusion Hub -->
+    <!-- Tab 6: OT & NT People Chronological Chart, SVG Genealogy & Character Atlas -->
     <section class="ref-panel ref-tab-pane" data-ref-pane="genealogy">
       <div class="ref-head">
         <div>
-          <div class="ref-title">🌳 防臉盲家譜與易混淆人物速查</div>
-          <div class="ref-sub">一次釐清四代希律王、新約同名馬利亞／雅各／約翰，以及以色列十二支派分布與性格。</div>
+          <div class="ref-title">🌳 舊約 × 新約人物年代圖表、族譜關係圖與全人物名錄</div>
+          <div class="ref-sub">先看「時代年代分布圖」秒懂誰活在哪個時期，再看「SVG 族譜與人物關係網」釐清血緣／師徒／對手關係，最後可搜尋全本聖經 60 組關鍵人物！</div>
         </div>
       </div>
-      <div class="ref-filter-bar" id="treePickerBar"></div>
-      <div id="treeRenderSlot"></div>
+
+      <!-- 6A. Visual Chronological Era Swimlane Chart -->
+      <div class="pa-section">
+        <div class="pa-sec-title">📊 一、聖經人物年代視覺圖表（舊約 4 時代 × 新約 2 時代）</div>
+        <div class="pa-sec-sub">依時間先後列出舊約與新約核心人物——點擊任一位人物按鈕，下方會立即展開該人物的年代、家族關係與關鍵事件：</div>
+        <div class="ref-filter-bar" id="paEraFilterBar">
+          <button class="ref-chip active" data-pa-test="ALL" type="button">全部時期（舊約＋新約）</button>
+          <button class="ref-chip" data-pa-test="OT" type="button">📜 只看舊約（4 時期）</button>
+          <button class="ref-chip" data-pa-test="NT" type="button">✝️ 只看新約（2 時期）</button>
+        </div>
+        <div id="paSwimlanes" class="pa-swimlanes"></div>
+        <div id="paDetailBox" class="pa-detail-box" style="display:none;"></div>
+      </div>
+
+      <!-- 6B. Interactive SVG Genealogy & Relationship Maps + 3 Anti-Confusion Trees -->
+      <div class="pa-section">
+        <div class="pa-sec-title">🕸️ 二、族譜與人物關係圖（6 張 SVG 連線關係圖 ＋ 3 張防臉盲速查）</div>
+        <div class="pa-sec-sub">點選下方主題切換不同時期的血緣族譜與核心人際關係網（手機版可左右滑動檢視清晰連線）：</div>
+        <div class="ref-filter-bar" id="treePickerBar"></div>
+        <div id="treeRenderSlot"></div>
+      </div>
+
+      <!-- 6C. Searchable OT + NT Character Directory -->
+      <div class="pa-section">
+        <div class="pa-sec-title">📇 三、舊約 × 新約全人物速查名錄（60 組核心人物）</div>
+        <div class="pa-sec-sub">不確定某個人物是誰的兒子、哪個時代或跟誰有關？直接輸入關鍵字或用身分快速篩選：</div>
+        <div class="ref-filter-bar">
+          <input id="paSearchInput" class="ref-search" type="search" placeholder="搜尋人名、英文名、關係或事件（如：大衛、波阿斯、耶洗別、提摩太、馬利亞、約拿單）..." />
+          <button class="ref-chip active" data-pa-cat="ALL" type="button">全部（60）</button>
+          <button class="ref-chip" data-pa-cat="OT" type="button">舊約</button>
+          <button class="ref-chip" data-pa-cat="NT" type="button">新約</button>
+          <button class="ref-chip" data-pa-cat="列祖" type="button">列祖</button>
+          <button class="ref-chip" data-pa-cat="君王" type="button">君王</button>
+          <button class="ref-chip" data-pa-cat="先知士師" type="button">先知／士師</button>
+          <button class="ref-chip" data-pa-cat="使徒門徒" type="button">使徒／門徒</button>
+          <button class="ref-chip" data-pa-cat="女性" type="button">關鍵女性</button>
+          <button class="ref-chip" data-pa-cat="反派帝國" type="button">對手／帝國</button>
+        </div>
+        <div id="paDirGrid" class="pa-dir-grid"></div>
+      </div>
     </section>
   </main>
 
@@ -259,8 +339,9 @@
   <script src="data/book_guides_ot2.js?v=20261220-12"></script>
   <script src="data/book_guides_nt.js?v=20261220-12"></script>
   <script src="data/maps_and_genealogy.js?v=20261220-9"></script>
+  <script src="data/people_atlas.js?v=20261220-16"></script>
   <script src="visuals.js?v=20261220-10"></script>
-  <script src="site_ux.js?v=20261220-10"></script>
+  <script src="site_ux.js?v=20261220-16"></script>
   <script>
     (() => {
       const db = window.BIBLE_REFERENCE_DB || {};
@@ -506,20 +587,145 @@
         renderMapPicker();
       }
 
-      // 6. Render 3 Anti-Confusion Genealogy / Tribe Trees
+      // 6. Render OT & NT People Chronological Chart, 6 SVG Genealogy Diagrams + 3 Anti-Confusion Trees, and 60-Person Directory
+      const atlas = window.BIBLE_PEOPLE_ATLAS || { eraBands: [], svgDiagrams: [], people: [] };
+      const vlGlobal = window.BibleVerseLinks;
+
+      // 6A. Chronological Era Swimlane Chart
+      const swimlanesEl = document.getElementById("paSwimlanes");
+      const detailBoxEl = document.getElementById("paDetailBox");
+      let paTestFilter = "ALL";
+      let selectedPersonId = atlas.people[3]?.id || atlas.people[0]?.id || "";
+
+      function renderPersonDetail(pid) {
+        const p = atlas.people.find((x) => x.id === pid);
+        if (!p || !detailBoxEl) return;
+        const band = atlas.eraBands.find((b) => b.id === p.era);
+        detailBoxEl.style.display = "block";
+        detailBoxEl.innerHTML = `
+          <div class="pa-detail-head">
+            <span class="pa-lane-badge" style="background:${band ? band.color : "#7C4A2D"}">${p.test === "OT" ? "舊約" : "新約"} · ${esc(band ? band.label : p.era)}</span>
+            <span class="pa-detail-name">${esc(p.name)}</span>
+            <span class="pa-detail-en">${esc(p.en)}</span>
+            <span class="ref-year-pill">⏳ ${esc(p.year)}</span>
+            <span class="book-cat-pill ${p.test === "NT" ? "nt" : ""}">${esc(p.role)}</span>
+          </div>
+          <div class="pa-detail-rel">🔗 家族與人物關係：${esc(p.rel)}</div>
+          <div class="pa-detail-bio">${esc(p.bio)}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            ${vlGlobal ? vlGlobal.renderBadge(p.verse) + vlGlobal.renderStudyBadge(p.verse) : esc(p.verse)}
+            <a class="ref-jump-link" href="index.html#${esc(p.era)}">→ 前往所屬時代心智圖</a>
+          </div>
+        `;
+      }
+
+      function renderSwimlanes() {
+        if (!swimlanesEl) return;
+        const bands = atlas.eraBands.filter((b) => paTestFilter === "ALL" || b.test === paTestFilter);
+        swimlanesEl.innerHTML = bands
+          .map((b) => {
+            const members = atlas.people.filter((p) => p.era === b.id);
+            return `
+              <div class="pa-lane" style="--lane-color:${esc(b.color)};">
+                <div class="pa-lane-top">
+                  <span class="pa-lane-badge">${b.test === "OT" ? "舊約" : "新約"} · ${esc(b.label)}</span>
+                  <span class="pa-lane-range">⏳ ${esc(b.range)}</span>
+                </div>
+                <div class="pa-lane-sum">${esc(b.summary)}</div>
+                <div class="pa-lane-chips">
+                  ${members
+                    .map(
+                      (m) =>
+                        `<button type="button" class="pa-person-pill ${m.id === selectedPersonId ? "active" : ""}" data-pick-person="${esc(m.id)}">${esc(m.name)}</button>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        swimlanesEl.querySelectorAll("[data-pick-person]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedPersonId = btn.dataset.pickPerson;
+            swimlanesEl.querySelectorAll("[data-pick-person]").forEach((b) => b.classList.toggle("active", b === btn));
+            renderPersonDetail(selectedPersonId);
+          });
+        });
+      }
+
+      document.querySelectorAll("[data-pa-test]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          paTestFilter = btn.dataset.paTest;
+          document.querySelectorAll("[data-pa-test]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderSwimlanes();
+        });
+      });
+      renderSwimlanes();
+      if (selectedPersonId) renderPersonDetail(selectedPersonId);
+
+      // 6B. SVG Genealogy Diagrams (6) + Existing Anti-Confusion Trees (3)
+      function renderSvgDiagram(diag) {
+        const edgesSvg = (diag.edges || [])
+          .map(
+            (e) =>
+              `<path d="${esc(e.d)}" fill="none" stroke="#94A3B8" stroke-width="2.2" ${e.dashed ? 'stroke-dasharray="5 4"' : ""} stroke-linecap="round" stroke-linejoin="round" />`
+          )
+          .join("");
+        const nodesSvg = (diag.nodes || [])
+          .map((n) => {
+            const cx = n.x + n.w / 2;
+            const titleY = n.y + (n.h > 55 ? 25 : 20);
+            const subY = n.y + (n.h > 55 ? 46 : 36);
+            const tColor = n.textColor || "#0F172A";
+            const sColor = n.subColor || "#334155";
+            return `
+              <g>
+                <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" fill="${esc(n.fill)}" stroke="${esc(n.stroke)}" stroke-width="2" />
+                <text x="${cx}" y="${titleY}" text-anchor="middle" font-size="13" font-weight="900" fill="${esc(tColor)}">${esc(n.title)}</text>
+                <text x="${cx}" y="${subY}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${esc(sColor)}">${esc(n.sub)}</text>
+              </g>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="pa-svg-card">
+            <div class="pa-svg-title">🕸️ ${esc(diag.title)}</div>
+            <div class="pa-svg-sub">${esc(diag.subtitle)}</div>
+            <div class="pa-svg-scroll">
+              <svg viewBox="${esc(diag.viewBox || "0 0 920 430")}" role="img" aria-label="${esc(diag.title)}">
+                ${edgesSvg}
+                ${nodesSvg}
+              </svg>
+            </div>
+            ${diag.note ? `<div class="pa-svg-note">💡 <strong>讀圖重點：</strong>${esc(diag.note)}</div>` : ""}
+          </div>
+        `;
+      }
+
       const trees = window.BIBLE_GENEALOGIES || [];
+      const combinedTrees = [
+        ...(atlas.svgDiagrams || []).map((d) => ({ kind: "svg", label: d.badge, data: d })),
+        ...trees.map((g) => ({ kind: "tree", label: g.tabLabel, data: g }))
+      ];
       const treePickerBar = document.getElementById("treePickerBar");
       const treeRenderSlot = document.getElementById("treeRenderSlot");
-      if (trees.length && treePickerBar && treeRenderSlot && window.VisualComponents) {
+      if (combinedTrees.length && treePickerBar && treeRenderSlot) {
         let curTreeIdx = 0;
         function renderTreePicker() {
-          treePickerBar.innerHTML = trees
+          treePickerBar.innerHTML = combinedTrees
             .map(
-              (g, idx) =>
-                `<button class="ref-chip ${idx === curTreeIdx ? "active" : ""}" data-tree-idx="${idx}" type="button">🌳 ${esc(g.tabLabel)}</button>`
+              (item, idx) =>
+                `<button class="ref-chip ${idx === curTreeIdx ? "active" : ""}" data-tree-idx="${idx}" type="button">${item.kind === "svg" ? "🕸️" : "🌳"} ${esc(item.label)}</button>`
             )
             .join("");
-          treeRenderSlot.innerHTML = window.VisualComponents.renderFamilyTree(trees[curTreeIdx]);
+          const cur = combinedTrees[curTreeIdx];
+          if (cur.kind === "svg") {
+            treeRenderSlot.innerHTML = renderSvgDiagram(cur.data);
+          } else if (window.VisualComponents) {
+            treeRenderSlot.innerHTML = window.VisualComponents.renderFamilyTree(cur.data);
+          }
           treePickerBar.querySelectorAll("[data-tree-idx]").forEach((btn) => {
             btn.addEventListener("click", () => {
               curTreeIdx = Number(btn.dataset.treeIdx) || 0;
@@ -529,6 +735,71 @@
         }
         renderTreePicker();
       }
+
+      // 6C. Searchable OT + NT Character Directory
+      const paDirGrid = document.getElementById("paDirGrid");
+      const paSearchInput = document.getElementById("paSearchInput");
+      let paCatFilter = "ALL";
+      let paSearchQuery = "";
+
+      function renderDirectory() {
+        if (!paDirGrid) return;
+        const q = paSearchQuery.trim().toLowerCase();
+        const list = atlas.people.filter((p) => {
+          const matchCat =
+            paCatFilter === "ALL" ||
+            p.test === paCatFilter ||
+            p.cat === paCatFilter;
+          if (!matchCat) return false;
+          if (!q) return true;
+          return `${p.name} ${p.en} ${p.year} ${p.role} ${p.cat} ${p.rel} ${p.bio} ${p.verse}`.toLowerCase().includes(q);
+        });
+        if (!list.length) {
+          paDirGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text-sub);">找不到符合「${esc(paSearchQuery)}」的聖經人物</div>`;
+          return;
+        }
+        paDirGrid.innerHTML = list
+          .map((p) => {
+            const band = atlas.eraBands.find((b) => b.id === p.era);
+            return `
+              <article class="pa-dir-card">
+                <div class="pa-dir-top">
+                  <div>
+                    <div class="pa-dir-name">${esc(p.name)}</div>
+                    <div class="pa-dir-en">${esc(p.en)}</div>
+                  </div>
+                  <span class="book-cat-pill ${p.test === "NT" ? "nt" : ""}">${p.test === "OT" ? "舊約" : "新約"} · ${esc(p.cat)}</span>
+                </div>
+                <div class="pa-dir-meta">
+                  <span class="ref-year-pill">⏳ ${esc(p.year)}</span>
+                  <span>${esc(band ? band.label : p.era)}｜${esc(p.role)}</span>
+                </div>
+                <div class="pa-dir-rel">🔗 ${esc(p.rel)}</div>
+                <div class="pa-dir-bio">${esc(p.bio)}</div>
+                <div class="book-actions">
+                  <span>${vlGlobal ? vlGlobal.renderBadge(p.verse) : esc(p.verse)}</span>
+                  <a class="ref-jump-link" href="index.html#${esc(p.era)}">→ 時代圖卡</a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      if (paSearchInput) {
+        paSearchInput.addEventListener("input", (e) => {
+          paSearchQuery = e.target.value || "";
+          renderDirectory();
+        });
+      }
+      document.querySelectorAll("[data-pa-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          paCatFilter = btn.dataset.paCat;
+          document.querySelectorAll("[data-pa-cat]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderDirectory();
+        });
+      });
+      renderDirectory();
     })();
   </script>
 </body>

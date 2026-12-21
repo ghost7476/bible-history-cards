@@ -299,7 +299,8 @@
     await Promise.all([
       window.BIBLE_HISTORY_SCENES ? Promise.resolve() : loadScriptOnce("data/history_scenes.js"),
       window.BIBLE_STUDY_DB && window.BIBLE_STUDY_DB.hardSayings ? Promise.resolve() : loadScriptOnce("data/study_qa_words.js"),
-      window.BIBLE_APOCRYPHA_DB ? Promise.resolve() : loadScriptOnce("data/apocrypha_db.js")
+      window.BIBLE_APOCRYPHA_DB ? Promise.resolve() : loadScriptOnce("data/apocrypha_db.js"),
+      window.BIBLE_PEOPLE_ATLAS ? Promise.resolve() : loadScriptOnce("data/people_atlas.js")
     ]);
 
     searchItems = [];
@@ -363,6 +364,16 @@
         haystack: `${a.id} ${a.catLabel} ${a.name} ${a.date} ${a.origin} ${a.status} ${a.summary} ${a.historyContext || ""} ${(a.keyContent || []).join(" ")} ${a.theologyImpact || ""} ${a.mythBuster} ${(a.verses || []).join(" ")}`.toLowerCase()
       });
     });
+    (window.BIBLE_PEOPLE_ATLAS?.people || []).forEach((p) => {
+      searchItems.push({
+        type: "people",
+        badge: `🌳 ${p.test === "OT" ? "舊約" : "新約"}人物 · ${p.year}`,
+        title: `${p.name}（${p.role}）`,
+        sub: p.rel || p.bio || "",
+        url: `reference.html#genealogy`,
+        haystack: `${p.name} ${p.en} ${p.test} ${p.era} ${p.year} ${p.role} ${p.cat} ${p.rel} ${p.bio} ${p.verse}`.toLowerCase()
+      });
+    });
     indexBuilt = true;
   }
 
@@ -387,6 +398,7 @@
           <button class="cmdk-filter" data-filter="history" type="button">⚔️ 歷史現場</button>
           <button class="cmdk-filter" data-filter="study" type="button">📖 啟導本</button>
           <button class="cmdk-filter" data-filter="apocrypha" type="button">📚 次經與偽經</button>
+          <button class="cmdk-filter" data-filter="people" type="button">🌳 聖經人物</button>
         </div>
         <div id="cmdkList" class="cmdk-list"></div>
       </div>
