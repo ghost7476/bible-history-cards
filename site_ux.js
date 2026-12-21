@@ -298,7 +298,8 @@
     }
     await Promise.all([
       window.BIBLE_HISTORY_SCENES ? Promise.resolve() : loadScriptOnce("data/history_scenes.js"),
-      window.BIBLE_STUDY_DB && window.BIBLE_STUDY_DB.hardSayings ? Promise.resolve() : loadScriptOnce("data/study_qa_words.js")
+      window.BIBLE_STUDY_DB && window.BIBLE_STUDY_DB.hardSayings ? Promise.resolve() : loadScriptOnce("data/study_qa_words.js"),
+      window.BIBLE_APOCRYPHA_DB ? Promise.resolve() : loadScriptOnce("data/apocrypha_db.js")
     ]);
 
     searchItems = [];
@@ -352,6 +353,16 @@
         haystack: `${w.word} ${w.translit} ${w.zh} ${w.root} ${w.otUsage} ${w.ntLink}`.toLowerCase()
       });
     });
+    (window.BIBLE_APOCRYPHA_DB?.items || []).forEach((a) => {
+      searchItems.push({
+        type: "apocrypha",
+        badge: `📚 ${a.catLabel} · ${a.id}`,
+        title: a.name,
+        sub: a.status || a.summary || "",
+        url: `apocrypha.html#${a.id}`,
+        haystack: `${a.id} ${a.catLabel} ${a.name} ${a.date} ${a.origin} ${a.status} ${a.summary} ${a.mythBuster} ${(a.verses || []).join(" ")}`.toLowerCase()
+      });
+    });
     indexBuilt = true;
   }
 
@@ -375,6 +386,7 @@
           <button class="cmdk-filter" data-filter="themes" type="button">✝️ 神學與宗教</button>
           <button class="cmdk-filter" data-filter="history" type="button">⚔️ 歷史現場</button>
           <button class="cmdk-filter" data-filter="study" type="button">📖 啟導本</button>
+          <button class="cmdk-filter" data-filter="apocrypha" type="button">📚 次經與偽經</button>
         </div>
         <div id="cmdkList" class="cmdk-list"></div>
       </div>
