@@ -360,7 +360,7 @@
         title: a.name,
         sub: a.status || a.summary || "",
         url: `apocrypha.html#${a.id}`,
-        haystack: `${a.id} ${a.catLabel} ${a.name} ${a.date} ${a.origin} ${a.status} ${a.summary} ${a.mythBuster} ${(a.verses || []).join(" ")}`.toLowerCase()
+        haystack: `${a.id} ${a.catLabel} ${a.name} ${a.date} ${a.origin} ${a.status} ${a.summary} ${a.historyContext || ""} ${(a.keyContent || []).join(" ")} ${a.theologyImpact || ""} ${a.mythBuster} ${(a.verses || []).join(" ")}`.toLowerCase()
       });
     });
     indexBuilt = true;

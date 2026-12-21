@@ -16,9 +16,12 @@
   <style>
     .apo-shell { max-width: 1080px; margin: 18px auto 56px; padding: 0 16px; display: grid; gap: 18px; }
     .apo-panel { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 16px; padding: 20px 22px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
-    .apo-head { margin-bottom: 14px; }
+    .apo-head { margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .apo-head-text { flex: 1; min-width: 240px; }
     .apo-title { font-size: 1.32rem; font-weight: 900; color: var(--theme-primary); }
     .apo-sub { font-size: 0.92rem; color: var(--text-sub); margin-top: 4px; line-height: 1.65; }
+    .apo-toggle-btn { padding: 6px 13px; border-radius: 999px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .apo-toggle-btn:hover { border-color: var(--theme-primary); color: var(--theme-primary); }
 
     /* 4-Category Boundary Overview Grid */
     .apo-cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
@@ -33,21 +36,40 @@
     .apo-cat-title { font-size: 13.5px; font-weight: 900; color: var(--text-main); line-height: 1.4; margin-bottom: 5px; }
     .apo-cat-desc { font-size: 12.2px; color: var(--text-sub); line-height: 1.6; }
 
+    /* Historical Canon Timeline */
+    .apo-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 11px; }
+    .apo-timeline.collapsed { display: none; }
+    .apo-tl-item { background: var(--note-bg); border: 1px solid #E2E8F0; border-top: 3px solid var(--theme-primary); border-radius: 11px; padding: 11px 13px; display: flex; flex-direction: column; gap: 4px; }
+    .apo-tl-era { font-size: 11.5px; font-weight: 900; color: var(--theme-primary); letter-spacing: 0.02em; }
+    .apo-tl-title { font-size: 13.5px; font-weight: 900; color: var(--text-main); line-height: 1.4; }
+    .apo-tl-desc { font-size: 12.4px; color: var(--text-sub); line-height: 1.6; }
+
     /* Search & Filter Bar */
     .apo-search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
     .apo-search { flex: 1; min-width: 240px; height: 38px; border-radius: 10px; border: 1px solid #CBD5E1; padding: 0 13px; font-size: 13.5px; background: var(--bg-card); color: var(--text-main); }
     .apo-count { font-size: 12.5px; font-weight: 800; color: var(--text-sub); white-space: nowrap; }
 
     /* Item Cards */
-    .apo-list { display: grid; gap: 14px; }
-    .apo-card { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 14px; padding: 17px 19px; scroll-margin-top: 120px; transition: box-shadow 0.25s ease, border-color 0.25s ease; }
+    .apo-list { display: grid; gap: 16px; }
+    .apo-card { background: var(--note-bg); border: 1px solid #E2E8F0; border-radius: 14px; padding: 18px 20px; scroll-margin-top: 120px; transition: box-shadow 0.25s ease, border-color 0.25s ease; }
     .apo-card.highlight-jump { border-color: var(--theme-primary); box-shadow: 0 0 0 3px rgba(124, 74, 45, 0.28); }
     .apo-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
     .apo-id { font-size: 11.5px; font-weight: 900; color: #64748B; }
-    .apo-name { font-size: 1.12rem; font-weight: 900; color: var(--text-main); margin: 3px 0 6px; line-height: 1.38; }
+    .apo-name { font-size: 1.16rem; font-weight: 900; color: var(--text-main); margin: 3px 0 6px; line-height: 1.38; }
     .apo-origin { font-size: 12.5px; color: var(--text-sub); margin-bottom: 8px; line-height: 1.55; }
-    .apo-status-bar { font-size: 12.5px; font-weight: 800; color: #7C4A2D; background: rgba(124, 74, 45, 0.08); border-left: 3.5px solid var(--theme-primary); padding: 7px 11px; border-radius: 0 8px 8px 0; margin-bottom: 10px; line-height: 1.55; }
-    .apo-summary { font-size: 13.5px; color: var(--text-main); line-height: 1.7; margin-bottom: 11px; }
+    .apo-status-bar { font-size: 12.6px; font-weight: 800; color: #7C4A2D; background: rgba(124, 74, 45, 0.08); border-left: 3.5px solid var(--theme-primary); padding: 7px 11px; border-radius: 0 8px 8px 0; margin-bottom: 11px; line-height: 1.55; }
+    .apo-summary { font-size: 13.8px; color: var(--text-main); line-height: 1.72; margin-bottom: 12px; font-weight: 500; }
+
+    /* Deep Detail Blocks: History Context, Key Content, Theology Impact */
+    .apo-deep-block { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 11px 13px; margin-bottom: 10px; }
+    .apo-deep-block.history { border-left: 3.5px solid #B45309; background: #FFFBEB; border-color: #FDE68A; border-left-color: #B45309; }
+    .apo-deep-block.impact { border-left: 3.5px solid #4F46E5; background: #EEF2FF; border-color: #C7D2FE; border-left-color: #4F46E5; }
+    .apo-deep-label { font-size: 12.3px; font-weight: 900; margin-bottom: 5px; color: #1E293B; }
+    .apo-deep-block.history .apo-deep-label { color: #92400E; }
+    .apo-deep-block.impact .apo-deep-label { color: #3730A3; }
+    .apo-deep-text { font-size: 13.1px; color: #334155; line-height: 1.68; }
+    .apo-content-list { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 5px; }
+    .apo-content-list li { font-size: 13px; color: #334155; line-height: 1.65; }
 
     .apo-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; margin-bottom: 10px; }
     .apo-box { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; }
@@ -61,12 +83,20 @@
     .apo-empty { text-align: center; padding: 36px 16px; color: var(--text-sub); font-size: 14px; }
 
     /* Dark Mode */
-    .dark-mode .apo-panel, .dark-mode .apo-cat-card, .dark-mode .apo-card { background: #1E293B; border-color: #334155; }
+    .dark-mode .apo-panel, .dark-mode .apo-cat-card, .dark-mode .apo-tl-item, .dark-mode .apo-card { background: #1E293B; border-color: #334155; }
+    .dark-mode .apo-tl-item { border-top-color: #D97706; }
+    .dark-mode .apo-tl-era { color: #FBBF24; }
     .dark-mode .apo-cat-card.active { background: #263449; border-color: #D97706; }
-    .dark-mode .apo-box { background: #0F172A; border-color: #334155; }
+    .dark-mode .apo-toggle-btn { background: #0F172A; color: #CBD5E1; border-color: #475569; }
+    .dark-mode .apo-deep-block, .dark-mode .apo-box { background: #0F172A; border-color: #334155; }
+    .dark-mode .apo-deep-block.history { background: rgba(180, 83, 9, 0.14); border-color: #92400E; border-left-color: #F59E0B; }
+    .dark-mode .apo-deep-block.impact { background: rgba(79, 70, 229, 0.16); border-color: #4338CA; border-left-color: #818CF8; }
+    .dark-mode .apo-deep-label { color: #F1F5F9; }
+    .dark-mode .apo-deep-block.history .apo-deep-label { color: #FDE68A; }
+    .dark-mode .apo-deep-block.impact .apo-deep-label { color: #C7D2FE; }
+    .dark-mode .apo-deep-text, .dark-mode .apo-content-list li, .dark-mode .apo-box-text { color: #E2E8F0; }
     .dark-mode .apo-box-label { color: #93C5FD; }
     .dark-mode .apo-box.canon .apo-box-label { color: #FDBA74; }
-    .dark-mode .apo-box-text { color: #E2E8F0; }
     .dark-mode .apo-status-bar { background: rgba(217, 119, 6, 0.14); color: #FDE68A; border-left-color: #D97706; }
     .dark-mode .apo-myth { background: rgba(21, 128, 61, 0.16); border-color: #15803D; color: #86EFAC; }
     .dark-mode .apo-search { background: #0F172A; color: #F1F5F9; border-color: #475569; }
@@ -79,7 +109,7 @@
       .apo-shell { padding: 0 10px; margin-top: 12px; gap: 12px; }
       .apo-panel { padding: 15px 12px; border-radius: 14px; }
       .apo-title { font-size: 1.15rem; }
-      .apo-cat-grid, .apo-cols { grid-template-columns: 1fr; }
+      .apo-cat-grid, .apo-timeline, .apo-cols { grid-template-columns: 1fr; }
       .apo-card { padding: 14px 13px; }
     }
   </style>
@@ -104,37 +134,53 @@
 
       <div class="species-filter-row" role="tablist" aria-label="次經與偽經分類篩選">
         <span class="species-row-label">📚 文獻分類：</span>
-        <button class="level-tab active" data-apo-cat="ALL" type="button">全部（18）</button>
+        <button class="level-tab active" data-apo-cat="ALL" type="button">全部（20）</button>
         <button class="level-tab" data-apo-cat="deuterocanon" type="button">📜 次經 / 旁經（6）</button>
         <button class="level-tab" data-apo-cat="ot-pseudo" type="button">🕯️ 舊約偽經（4）</button>
-        <button class="level-tab" data-apo-cat="nt-gnostic" type="button">🌀 新約與諾斯底偽經（6）</button>
-        <button class="level-tab" data-apo-cat="apostolic" type="button">🏛️ 使徒教父（2）</button>
+        <button class="level-tab" data-apo-cat="nt-gnostic" type="button">🌀 新約與諾斯底偽經（7）</button>
+        <button class="level-tab" data-apo-cat="apostolic" type="button">🏛️ 使徒教父（3）</button>
       </div>
     </div>
   </nav>
 
   <div class="med-disclaimer-bar" role="note">
-    <span>⚖️ <strong>正典邊界說明：</strong>本專區獨立於 66 卷聖經正典之外，客觀整理<strong>天主教／東正教次經</strong>、<strong>兩約之間舊約偽經</strong>、<strong>後期諾斯底與新約偽經</strong>，以及<strong>早期正統使徒教父著作</strong>，幫助釐清歷史背景、正典形成標準與坊間常見迷思。</span>
+    <span>⚖️ <strong>正典邊界說明：</strong>本專區獨立於 66 卷聖經正典之外，深入解析<strong>天主教／東正教次經</strong>、<strong>兩約之間舊約偽經</strong>、<strong>後期諾斯底與新約偽經</strong>及<strong>使徒教父著作</strong>的歷史成書處境、核心內容與對神學／教會史的深遠影響。</span>
   </div>
 
   <main class="apo-shell">
     <!-- Section 1: 4-Category Boundary Overview -->
     <section class="apo-panel">
       <div class="apo-head">
-        <div class="apo-title">🧭 一眼分清：次經、舊約偽經、新約偽經與使徒教父</div>
-        <div class="apo-sub">坊間常把「沒收進 66 卷聖經的古籍」全部混稱為「偽經」，但學術與教會史上其實分屬四種截然不同的性質（點擊卡片可直接篩選）：</div>
+        <div class="apo-head-text">
+          <div class="apo-title">🧭 一眼分清：次經、舊約偽經、新約偽經與使徒教父</div>
+          <div class="apo-sub">坊間常把「沒收進 66 卷聖經的古籍」全部混稱為「偽經」，但學術與教會史上其實分屬四種截然不同的性質（點擊卡片可直接篩選）：</div>
+        </div>
       </div>
       <div id="apoCatGrid" class="apo-cat-grid"></div>
     </section>
 
-    <!-- Section 2: Filterable Texts List -->
+    <!-- Section 2: Canon Formation & Historical Timeline -->
     <section class="apo-panel">
       <div class="apo-head">
-        <div class="apo-title" id="apoListHeading">📚 精選 18 卷代表文獻深度解析</div>
-        <div class="apo-sub">每卷標明成書年代、抄本來源、各宗派正典地位、與 66 卷正典關聯及常見迷思破解；點選經文座標可一鍵開啟外部查經與原文分析。</div>
+        <div class="apo-head-text">
+          <div class="apo-title">⏳ 正典形成 × 次經與偽經關鍵歷史時間軸</div>
+          <div class="apo-sub">從《七十士譯本》、馬加比革命、諾斯底危機到宗教改革與死海古卷出土——看懂 66 卷與 73 卷如何定型、偽經為何被排除：</div>
+        </div>
+        <button id="toggleTimelineBtn" class="apo-toggle-btn" type="button" aria-expanded="true">▲ 收合時間軸</button>
+      </div>
+      <div id="apoTimeline" class="apo-timeline"></div>
+    </section>
+
+    <!-- Section 3: Filterable Texts List -->
+    <section class="apo-panel">
+      <div class="apo-head">
+        <div class="apo-head-text">
+          <div class="apo-title">📚 精選 20 卷代表文獻深度解析（歷史背景 × 核心內容 × 神學影響）</div>
+          <div class="apo-sub">每卷詳列歷史成書處境、代表段落精要、對教會史與聖經神學的影響、正典篩選原因與迷思破解；點選經文座標可一鍵開啟外部查經與原文分析。</div>
+        </div>
       </div>
       <div class="apo-search-row">
-        <input id="apoSearch" class="apo-search" type="search" placeholder="搜尋書名、年代、抄本或關鍵字（如：瑪加伯、以諾、多馬、猶大、拿戈瑪第、巴拿巴、十二使徒遺訓）..." />
+        <input id="apoSearch" class="apo-search" type="search" placeholder="搜尋書名、歷史事件、神學影響或關鍵字（如：復活、人子、瑪加伯、以諾、多馬、猶大、馬利亞、黑馬牧人、特倫托）..." />
         <span id="apoCount" class="apo-count"></span>
       </div>
       <div id="apoList" class="apo-list"></div>
@@ -142,11 +188,11 @@
   </main>
 
   <script src="verse_links.js?v=20261220-10"></script>
-  <script src="data/apocrypha_db.js?v=20261220-14"></script>
+  <script src="data/apocrypha_db.js?v=20261220-15"></script>
   <script src="site_ux.js?v=20261220-14"></script>
   <script>
     (() => {
-      const db = window.BIBLE_APOCRYPHA_DB || { categories: [], items: [] };
+      const db = window.BIBLE_APOCRYPHA_DB || { timeline: [], categories: [], items: [] };
       const vl = window.BibleVerseLinks;
       let activeCat = "ALL";
       let query = "";
@@ -160,10 +206,32 @@
       }
 
       const catGrid = document.getElementById("apoCatGrid");
+      const timelineEl = document.getElementById("apoTimeline");
+      const toggleTimelineBtn = document.getElementById("toggleTimelineBtn");
       const listEl = document.getElementById("apoList");
       const countEl = document.getElementById("apoCount");
       const searchEl = document.getElementById("apoSearch");
       const tabBtns = document.querySelectorAll("[data-apo-cat]");
+
+      function renderTimeline() {
+        timelineEl.innerHTML = (db.timeline || [])
+          .map(
+            (t) => `
+          <div class="apo-tl-item">
+            <div class="apo-tl-era">⏳ ${esc(t.era)}</div>
+            <div class="apo-tl-title">${esc(t.title)}</div>
+            <div class="apo-tl-desc">${esc(t.desc)}</div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      toggleTimelineBtn.addEventListener("click", () => {
+        const collapsed = timelineEl.classList.toggle("collapsed");
+        toggleTimelineBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        toggleTimelineBtn.textContent = collapsed ? "▼ 展開時間軸（8 大轉折）" : "▲ 收合時間軸";
+      });
 
       function renderCategories() {
         catGrid.innerHTML = db.categories
@@ -191,7 +259,24 @@
         const filtered = db.items.filter((item) => {
           if (activeCat !== "ALL" && item.cat !== activeCat) return false;
           if (!q) return true;
-          const hay = `${item.id} ${item.catLabel} ${item.name} ${item.date} ${item.origin} ${item.status} ${item.summary} ${item.whyNotCanon} ${item.bibleLink} ${item.mythBuster} ${(item.verses || []).join(" ")}`.toLowerCase();
+          const hay = [
+            item.id,
+            item.catLabel,
+            item.name,
+            item.date,
+            item.origin,
+            item.status,
+            item.summary,
+            item.historyContext,
+            (item.keyContent || []).join(" "),
+            item.theologyImpact,
+            item.whyNotCanon,
+            item.bibleLink,
+            item.mythBuster,
+            (item.verses || []).join(" ")
+          ]
+            .join(" ")
+            .toLowerCase();
           return hay.includes(q);
         });
 
@@ -211,6 +296,17 @@
               })
               .join("");
 
+            const keyContentHtml =
+              item.keyContent && item.keyContent.length
+                ? `
+                <div class="apo-deep-block">
+                  <div class="apo-deep-label">📖 核心內容與關鍵段落精要</div>
+                  <ul class="apo-content-list">
+                    ${item.keyContent.map((pt) => `<li>${esc(pt)}</li>`).join("")}
+                  </ul>
+                </div>`
+                : "";
+
             return `
             <article class="apo-card" id="${esc(item.id)}">
               <div class="apo-card-top">
@@ -222,6 +318,29 @@
               <div class="apo-origin">📜 <strong>抄本與來源：</strong>${esc(item.origin)}</div>
               <div class="apo-status-bar">⚖️ 正典地位：${esc(item.status)}</div>
               <div class="apo-summary">${esc(item.summary)}</div>
+
+              ${
+                item.historyContext
+                  ? `
+                <div class="apo-deep-block history">
+                  <div class="apo-deep-label">🏛️ 歷史背景與成書處境</div>
+                  <div class="apo-deep-text">${esc(item.historyContext)}</div>
+                </div>`
+                  : ""
+              }
+
+              ${keyContentHtml}
+
+              ${
+                item.theologyImpact
+                  ? `
+                <div class="apo-deep-block impact">
+                  <div class="apo-deep-label">⚡ 對教會歷史與聖經神學的深遠影響</div>
+                  <div class="apo-deep-text">${esc(item.theologyImpact)}</div>
+                </div>`
+                  : ""
+              }
+
               <div class="apo-cols">
                 <div class="apo-box canon">
                   <div class="apo-box-label">🔍 為何未入選正典 / 地位說明</div>
@@ -284,6 +403,7 @@
         }
       }
 
+      renderTimeline();
       renderCategories();
       renderList();
       handleHashJump();
