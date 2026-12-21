@@ -2,7 +2,7 @@
 
 本專案採用「**純靜態 HTML / CSS / JS ＋ 內聯 SVG 視覺化元件 ＋ 離線 PWA**」的**心智圖學習網站架構（Mindmap Learning Framework）**，建立一套兼具**歷史脈絡、神學深度與古代跨宗教對照**的聖經與相關歷史互動學習圖鑑。
 
-- **線上預覽（GitHub Pages）**：`https://ghost7476.github.io/bible-history-cards/`
+- **線上預覽（GitHub Pages）**：`https://vicatlas.cc/bible-history-cards/`
 - **GitHub Repo**：`https://github.com/ghost7476/bible-history-cards`
 
 ---
