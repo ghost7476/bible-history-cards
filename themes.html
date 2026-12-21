@@ -12,13 +12,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261220-5" />
   <link rel="stylesheet" href="visuals.css?v=20261220-7" />
-  <link rel="stylesheet" href="site_ux.css?v=20261220-5" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
 </head>
 <body>
   <nav class="app-toolbar" aria-label="神學與宗教圖鑑工具列">
-    <div class="toolbar-inner">
-      <div class="toolbar-row-top">
-        <div class="page-nav-group" role="navigation" aria-label="頁面切換">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
           <a class="nav-link-btn" href="https://vicatlas.cc/" title="返回心智圖學習基地首頁">🏠 首頁</a>
           <a class="nav-link-btn" href="index.html">🗺️ 時代主軸</a>
           <a class="nav-link-btn active-page" href="themes.html">✝️ 神學與宗教</a>
@@ -27,19 +27,19 @@
           <a class="nav-link-btn" href="apocrypha.html">📚 次經與偽經</a>
           <a class="nav-link-btn" href="reference.html">📜 年表與速查</a>
         </div>
-
+      </div>
+      <div class="toolbar-sub-row">
+        <div class="species-filter-row" role="tablist" aria-label="神學與宗教分類篩選">
+        <span class="species-row-label">🧭 圖鑑分類：</span>
+        <button class="level-tab active" data-level="ALL" type="button">全部</button>
+        <button class="level-tab" data-level="THE" type="button">✝️ 核心神學演進</button>
+        <button class="level-tab" data-level="REL" type="button">🏛️ 古代宗教與帝國</button>
+      </div>
         <div class="toolbar-actions">
           <input id="searchInput" class="search-input" type="search" placeholder="搜尋神學主題或古代宗教（如：立約、古埃及、巴力、祆教、諾斯底）..." aria-label="搜尋神學與宗教圖卡" />
           <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
           <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
         </div>
-      </div>
-
-      <div class="species-filter-row" role="tablist" aria-label="神學與宗教分類篩選">
-        <span class="species-row-label">🧭 圖鑑分類：</span>
-        <button class="level-tab active" data-level="ALL" type="button">全部</button>
-        <button class="level-tab" data-level="THE" type="button">✝️ 核心神學演進</button>
-        <button class="level-tab" data-level="REL" type="button">🏛️ 古代宗教與帝國</button>
       </div>
     </div>
   </nav>
@@ -65,6 +65,6 @@
   <script src="data/religion_overlay.js?v=20261220-3"></script>
   <script src="visuals.js?v=20261220-10"></script>
   <script src="app.js?v=20261220-5"></script>
-  <script src="site_ux.js?v=20261220-10"></script>
+  <script src="site_ux.js?v=20261221-100"></script>
 </body>
 </html>
