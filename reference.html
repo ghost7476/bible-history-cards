@@ -135,8 +135,8 @@
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
         <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
-          <a class="nav-link-btn" href="https://vicatlas.cc/" title="返回心智圖學習基地首頁">🏠 首頁</a>
-          <a class="nav-link-btn" href="index.html">🗺️ 時代主軸</a>
+          <a class="nav-link-btn home-link" href="index.html" title="回到聖經歷史心智圖首頁">🏠 首頁</a>
+          <a class="nav-link-btn" href="eras.html">🗺️ 時代主軸</a>
           <a class="nav-link-btn" href="themes.html">✝️ 神學與宗教</a>
           <a class="nav-link-btn" href="history.html">⚔️ 歷史現場</a>
           <a class="nav-link-btn" href="study.html">📖 啟導本</a>
@@ -439,7 +439,7 @@
                 <div class="book-actions">
                   <button class="book-study-btn" data-open-book="${esc(b.abbr)}" type="button">📖 啟導本精讀</button>
                   <span>${verseBadge}</span>
-                  <a class="ref-jump-link" href="index.html#${esc(b.era)}">→ 時代圖卡</a>
+                  <a class="ref-jump-link" href="eras.html#${esc(b.era)}">→ 時代圖卡</a>
                 </div>
               </article>
             `;
@@ -517,7 +517,7 @@
           }
           <div class="bguide-nav">
             <div>${prevB ? `<button class="ref-chip" data-jump-book="${esc(prevB.abbr)}" type="button">← 上一卷：${esc(prevB.name)}</button>` : ""}</div>
-            <a class="ref-jump-link" href="index.html#${esc(b.era)}">🗺️ 前往所屬時代心智圖 →</a>
+            <a class="ref-jump-link" href="eras.html#${esc(b.era)}">🗺️ 前往所屬時代心智圖 →</a>
             <div>${nextB ? `<button class="ref-chip" data-jump-book="${esc(nextB.abbr)}" type="button">下一卷：${esc(nextB.name)} →</button>` : ""}</div>
           </div>
         `;
@@ -615,7 +615,7 @@
           <div class="pa-detail-bio">${esc(p.bio)}</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
             ${vlGlobal ? vlGlobal.renderBadge(p.verse) + vlGlobal.renderStudyBadge(p.verse) : esc(p.verse)}
-            <a class="ref-jump-link" href="index.html#${esc(p.era)}">→ 前往所屬時代心智圖</a>
+            <a class="ref-jump-link" href="eras.html#${esc(p.era)}">→ 前往所屬時代心智圖</a>
           </div>
         `;
       }
@@ -779,7 +779,7 @@
                 <div class="pa-dir-bio">${esc(p.bio)}</div>
                 <div class="book-actions">
                   <span>${vlGlobal ? vlGlobal.renderBadge(p.verse) : esc(p.verse)}</span>
-                  <a class="ref-jump-link" href="index.html#${esc(p.era)}">→ 時代圖卡</a>
+                  <a class="ref-jump-link" href="eras.html#${esc(p.era)}">→ 時代圖卡</a>
                 </div>
               </article>
             `;

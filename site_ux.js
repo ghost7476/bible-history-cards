@@ -342,7 +342,7 @@
         badge: `🗺️ 時代 · ${c.id}`,
         title: c.title,
         sub: String(c.core || "").replace(/\[\[|\]\]/g, ""),
-        url: `index.html#${c.level}/${c.id}`,
+        url: `eras.html#${c.level}/${c.id}`,
         haystack: `${c.id} ${c.level} ${c.eraRange || ""} ${c.title} ${c.core} ${(c.verses || []).join(" ")}`.toLowerCase()
       });
     });

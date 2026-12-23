@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>時代主軸｜聖經歷史、神學與跨宗教背景心智圖</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#7C4A2D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261221-101" />
+  <link rel="stylesheet" href="visuals.css?v=20261220-9" />
+  <link rel="stylesheet" href="site_ux.css?v=20261221-100" />
+</head>
+<body>
+  <nav class="app-toolbar" aria-label="聖經歷史心智圖工具列">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn home-link" href="index.html" title="回到聖經歷史心智圖首頁">🏠 首頁</a>
+          <a class="nav-link-btn active-page" href="eras.html">🗺️ 時代主軸</a>
+          <a class="nav-link-btn" href="themes.html">✝️ 神學與宗教</a>
+          <a class="nav-link-btn" href="history.html">⚔️ 歷史現場</a>
+          <a class="nav-link-btn" href="study.html">📖 啟導本</a>
+          <a class="nav-link-btn" href="apocrypha.html">📚 次經與偽經</a>
+          <a class="nav-link-btn" href="reference.html">📜 年表與速查</a>
+        </div>
+      </div>
+      <div class="toolbar-sub-row">
+        <div class="species-filter-row" role="tablist" aria-label="聖經歷史時代篩選">
+        <span class="species-row-label">⏳ 時代分期：</span>
+        <button class="level-tab active" data-level="ALL" type="button">全部</button>
+        <button class="level-tab" data-level="PRE" type="button">🌅 太古列祖</button>
+        <button class="level-tab" data-level="EXO" type="button">🔥 出埃及士師</button>
+        <button class="level-tab" data-level="KNG" type="button">👑 王國時期</button>
+        <button class="level-tab" data-level="EXL" type="button">⛓️ 被擄歸回</button>
+        <button class="level-tab" data-level="INT" type="button">🏛️ 兩約之間</button>
+        <button class="level-tab" data-level="GOS" type="button">✝️ 福音時代</button>
+        <button class="level-tab" data-level="ACT" type="button">⛵ 使徒教會</button>
+        <button class="level-tab" data-level="CHU" type="button">📜 早期教會史</button>
+      </div>
+        <div class="toolbar-actions">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋時代、事件、經文、神學或他宗教（如：十災、埃及、祆教、法利賽）..." aria-label="搜尋聖經歷史圖卡" />
+          <button id="toggleZhBtn" class="tool-btn" type="button">🙈 隱藏解析自測</button>
+          <div class="export-group">
+            <button id="exportPngBtn" class="tool-btn primary" type="button">📥 匯出</button>
+            <div id="exportMenu" class="export-menu" role="menu">
+              <div id="exportQuizBadge" class="export-quiz-badge" hidden>🙈 已開啟自測遮罩：將匯出空白記憶卡</div>
+              <button class="export-menu-item" data-export-mode="current" type="button">
+                <span>🖼️ 只匯出目前視圖</span>
+                <span class="export-menu-sub">匯出眼前正在看的分頁畫面</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="full" type="button">
+                <span>📚 匯出完整圖卡</span>
+                <span class="export-menu-sub">展開心智圖＋神學＋跨宗教＋圖表直式長圖</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="anki-card" type="button">
+                <span>🃏 匯出本卡 Anki (.tsv)</span>
+                <span class="export-menu-sub">單卡核心脈絡匯入 Anki 牌組</span>
+              </button>
+              <button class="export-menu-item" data-export-mode="anki-level" type="button">
+                <span>🗂 匯出本時代 Anki (.tsv)</span>
+                <span class="export-menu-sub">匯出目前篩選時代全部卡片</span>
+              </button>
+            </div>
+          </div>
+          <button id="printBtn" class="tool-btn" type="button">🖨 列印 / PDF</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="med-disclaimer-bar" role="note">
+    <span>📜 <strong>閱讀導覽：</strong>本圖鑑採<strong>三層經文策略</strong>——主卡看歷史因果、分頁讀精選鑰節／神學與跨宗教背景、點擊經文座標可一鍵外連（右上可切換信望愛 FHL / YouVersion / BibleGateway）。</span>
+  </div>
+
+  <div class="card-nav-strip">
+    <button id="prevBtn" class="nav-btn" type="button">← 上一張</button>
+    <select id="cardSelect" class="nav-select" aria-label="選擇時代心智圖卡"></select>
+    <button id="nextBtn" class="nav-btn" type="button">下一張 →</button>
+  </div>
+
+  <main class="stage" id="cardStage"></main>
+
+  <script>window.APP_MODE = "eras";</script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="verse_links.js?v=20261220-10"></script>
+  <script src="data/era_pre.js?v=20261220-2"></script>
+  <script src="data/era_exo.js?v=20261220-2"></script>
+  <script src="data/era_kng.js?v=20261220-2"></script>
+  <script src="data/era_exl.js?v=20261220-2"></script>
+  <script src="data/era_int.js?v=20261220-2"></script>
+  <script src="data/era_gos.js?v=20261220-2"></script>
+  <script src="data/era_act.js?v=20261220-2"></script>
+  <script src="data/era_chu.js?v=20261220-2"></script>
+  <script src="data/era_cards.js?v=20261220-2"></script>
+  <script src="data/visuals_overlay.js?v=20261220-2"></script>
+  <script src="data/maps_and_genealogy.js?v=20261220-9"></script>
+  <script src="data/theology_ot.js?v=20261220-2"></script>
+  <script src="data/theology_nt.js?v=20261220-2"></script>
+  <script src="data/theology_overlay.js?v=20261220-2"></script>
+  <script src="data/religion_ot.js?v=20261220-2"></script>
+  <script src="data/religion_nt.js?v=20261220-2"></script>
+  <script src="data/religion_overlay.js?v=20261220-2"></script>
+  <script src="visuals.js?v=20261220-10"></script>
+  <script src="app.js?v=20261220-5"></script>
+  <script src="site_ux.js?v=20261223-1"></script>
+</body>
+</html>
