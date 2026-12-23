@@ -343,7 +343,7 @@
 }
 
 .book-guide-toggle {
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: 8px;
   border: 1px solid #D8CBB6;
   background: #FFFFFF;
@@ -352,6 +352,8 @@
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .book-guide-banner.is-collapsed .book-guide-body {
@@ -511,6 +513,24 @@ html.dark-mode .reader-verse-row.is-highlighted {
 }
 
 @media (max-width: 640px) {
+  .bible-shell {
+    padding: 12px 10px 56px;
+  }
+  .bible-starter-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 8px 10px;
+  }
+  .bible-starter-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .starter-label,
+  .starter-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
   .bible-reader-card {
     padding: 16px 14px;
   }
@@ -520,6 +540,9 @@ html.dark-mode .reader-verse-row.is-highlighted {
   .reader-verse-row {
     font-size: 16px;
     padding: 4px 6px;
+  }
+  .tts-auto-label {
+    margin-left: 0;
   }
 }
 
