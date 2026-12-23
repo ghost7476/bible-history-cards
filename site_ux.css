@@ -1495,3 +1495,49 @@ html.dark-mode .inline-term-trigger.is-person {
     display: none !important;
   }
 }
+
+/* In-App Modal & Card Story Mini TTS Buttons */
+.inapp-verse-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.inapp-verse-toprow .inapp-verse-version {
+  margin-bottom: 0;
+}
+
+.inapp-tts-mini-btn,
+.beginner-story-tts-btn {
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid #C8B598;
+  background: #FFFFFF;
+  color: #7C4A2D;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.inapp-tts-mini-btn:hover,
+.beginner-story-tts-btn:hover {
+  background: #7C4A2D;
+  border-color: #7C4A2D;
+  color: #FFFFFF;
+}
+
+.beginner-story-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+html.dark-mode .inapp-tts-mini-btn,
+html.dark-mode .beginner-story-tts-btn {
+  background: #1E293B;
+  border-color: #475569;
+  color: #FCD34D;
+}

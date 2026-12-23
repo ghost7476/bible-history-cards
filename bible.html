@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261221-101" />
-  <link rel="stylesheet" href="site_ux.css?v=20261223-2" />
-  <link rel="stylesheet" href="bible_reader.css?v=20261223-3" />
+  <link rel="stylesheet" href="site_ux.css?v=20261223-4" />
+  <link rel="stylesheet" href="bible_reader.css?v=20261223-4" />
 </head>
 <body class="bible-reader-page">
   <nav class="app-toolbar" aria-label="聖經閱讀器工具列">
@@ -82,6 +82,25 @@
         </div>
       </header>
 
+      <!-- 語音朗讀控制列 -->
+      <section id="bibleTtsBar" class="bible-tts-bar" aria-label="聖經語音朗讀控制">
+        <div class="bible-tts-controls">
+          <button id="ttsPlayBtn" class="tts-btn is-primary" type="button">🔊 朗讀本章</button>
+          <button id="ttsStopBtn" class="tts-btn" type="button" disabled>⏹ 停止</button>
+          <select id="ttsRateSelect" class="tts-rate-select" aria-label="選擇朗讀語速">
+            <option value="0.8">語速 0.8x（慢）</option>
+            <option value="1">語速 1.0x（標準）</option>
+            <option value="1.2">語速 1.2x（稍快）</option>
+            <option value="1.4">語速 1.4x（快）</option>
+          </select>
+          <label class="tts-auto-label">
+            <input id="ttsAutoNext" type="checkbox" checked />
+            <span>播完自動翻下一章</span>
+          </label>
+        </div>
+        <div id="ttsStatusText" class="bible-tts-status">💡 點擊「朗讀本章」或直接點任一節號，即可從該節開始收聽</div>
+      </section>
+
       <!-- 本卷書背景導讀（串接 66 卷啟導本資料） -->
       <section id="bookGuideBanner" class="book-guide-banner is-collapsed" hidden></section>
 
@@ -102,9 +121,10 @@
   <script src="data/book_guides_ot1.js?v=20261220-2"></script>
   <script src="data/book_guides_ot2.js?v=20261220-2"></script>
   <script src="data/book_guides_nt.js?v=20261220-2"></script>
-  <script src="verse_links.js?v=20261223-3"></script>
+  <script src="tts_reader.js?v=20261223-4"></script>
+  <script src="verse_links.js?v=20261223-4"></script>
   <script src="inline_glossary.js?v=20261223-2"></script>
-  <script src="bible_reader.js?v=20261223-3"></script>
+  <script src="bible_reader.js?v=20261223-4"></script>
   <script src="site_ux.js?v=20261223-2"></script>
 </body>
 </html>

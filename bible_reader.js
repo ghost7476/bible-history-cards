@@ -107,7 +107,9 @@
     targetVerse: 0,
     catalogTab: "NT",
     selectedCatalogBook: "JHN",
-    glossaryOn: true
+    glossaryOn: true,
+    currentVerses: [], // [{ num, text }]
+    autoPlayNextPending: false
   };
 
   try {
@@ -243,6 +245,12 @@
   }
 
   async function renderChapter() {
+    if (window.BibleTTS && !state.autoPlayNextPending) {
+      window.BibleTTS.stop();
+    }
+    const shouldAutoPlay = state.autoPlayNextPending;
+    state.autoPlayNextPending = false;
+
     const book = bookMap[state.usfm];
     const unit = book.usfm === "PSA" ? "篇" : "章";
 
@@ -263,22 +271,34 @@
     const chapObj = bookData ? bookData[String(state.chap)] : null;
 
     if (!chapObj) {
+      state.currentVerses = [];
       container.innerHTML = `<div class="bible-loading">無法載入經文資料，請確認 data/bible_cuv/${esc(book.usfm)}.js 是否存在。</div>`;
       return;
     }
 
     const verseNums = Object.keys(chapObj).map(Number).sort((a, b) => a - b);
+    state.currentVerses = verseNums.map((vn) => ({ num: vn, text: chapObj[String(vn)] }));
+
     container.innerHTML = verseNums
       .map((vn) => {
         const isTarget = state.targetVerse === vn;
         return `
           <p class="reader-verse-row${isTarget ? " is-highlighted" : ""}" data-verse-num="${vn}">
-            <span class="reader-vnum">${vn}</span>
+            <button type="button" class="reader-vnum" data-speak-from="${vn}" title="從第 ${vn} 節開始朗讀">${vn}</button>
             <span class="reader-vtext">${esc(chapObj[String(vn)])}</span>
           </p>
         `;
       })
       .join("");
+
+    // Clicking any verse number starts reading from that verse
+    container.querySelectorAll("[data-speak-from]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const vnum = Number(btn.getAttribute("data-speak-from"));
+        const idx = state.currentVerses.findIndex((v) => v.num === vnum);
+        if (idx >= 0) startChapterSpeech(idx);
+      });
+    });
 
     if (state.glossaryOn && window.BibleInlineHelper?.enhanceElement) {
       const levelHint = book.test === "NT" ? "GOS" : "KNG";
@@ -302,9 +322,91 @@
         requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }));
       }
       state.targetVerse = 0;
-    } else {
+    } else if (!shouldAutoPlay) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    if (shouldAutoPlay) {
+      startChapterSpeech(0);
+    }
+  }
+
+  // ---- Chapter Verse-by-Verse TTS Controls ----
+  function updateTtsUi(ttsState, activeVerseNum) {
+    const playBtn = $("ttsPlayBtn");
+    const stopBtn = $("ttsStopBtn");
+    const statusEl = $("ttsStatusText");
+    if (!playBtn || !stopBtn || !statusEl) return;
+
+    document.querySelectorAll(".reader-verse-row.is-speaking").forEach((el) => el.classList.remove("is-speaking"));
+
+    if (ttsState === "playing") {
+      playBtn.textContent = "⏸ 暫停朗讀";
+      stopBtn.disabled = false;
+      if (activeVerseNum > 0) {
+        statusEl.textContent = `🔊 正在朗讀第 ${activeVerseNum} 節...`;
+        const row = document.querySelector(`.reader-verse-row[data-verse-num="${activeVerseNum}"]`);
+        if (row) {
+          row.classList.add("is-speaking");
+          row.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      } else {
+        statusEl.textContent = "🔊 正在朗讀章節標題...";
+      }
+    } else if (ttsState === "paused") {
+      playBtn.textContent = "▶ 繼續朗讀";
+      stopBtn.disabled = false;
+      statusEl.textContent = "⏸ 已暫停朗讀";
+      if (activeVerseNum > 0) {
+        const row = document.querySelector(`.reader-verse-row[data-verse-num="${activeVerseNum}"]`);
+        if (row) row.classList.add("is-speaking");
+      }
+    } else {
+      playBtn.textContent = "🔊 朗讀本章";
+      stopBtn.disabled = true;
+      statusEl.textContent = "💡 點擊「朗讀本章」或直接點任一節號，即可從該節開始收聽";
+    }
+  }
+
+  function startChapterSpeech(startVerseIdx) {
+    if (!window.BibleTTS || !state.currentVerses.length) return;
+    const book = bookMap[state.usfm];
+    const unit = book.usfm === "PSA" ? "篇" : "章";
+
+    const segments = [];
+    let startOffset = 0;
+    if (startVerseIdx === 0) {
+      segments.push({ id: 0, text: `${book.name} 第 ${state.chap} ${unit}` });
+    } else {
+      startOffset = startVerseIdx;
+    }
+
+    const baseVerses = state.currentVerses.map((v) => ({
+      id: v.num,
+      text: v.text
+    }));
+
+    const fullQueue = startVerseIdx === 0 ? segments.concat(baseVerses) : baseVerses;
+    const startIdx = startVerseIdx === 0 ? 0 : startOffset;
+
+    window.BibleTTS.speakSegments(fullQueue, {
+      tag: "bible-chapter",
+      startIndex: startIdx,
+      onSegmentStart: (_i, seg) => updateTtsUi("playing", seg.id),
+      onStateChange: (st, idx) => {
+        const seg = idx >= 0 ? fullQueue[idx] : null;
+        updateTtsUi(st, seg ? seg.id : -1);
+      },
+      onComplete: () => {
+        const autoNext = $("ttsAutoNext")?.checked;
+        const bIdx = BOOKS.findIndex((b) => b.usfm === state.usfm);
+        const isLast = bIdx === BOOKS.length - 1 && state.chap === book.chapters;
+        if (autoNext && !isLast) {
+          state.autoPlayNextPending = true;
+          stepChapter(1);
+        }
+      }
+    });
   }
 
   function stepChapter(delta) {
@@ -490,6 +592,39 @@
 
   ["prevChapTop", "prevChapBottom"].forEach((id) => $(id).addEventListener("click", () => stepChapter(-1)));
   ["nextChapTop", "nextChapBottom"].forEach((id) => $(id).addEventListener("click", () => stepChapter(1)));
+
+  // TTS button bindings
+  const ttsRateSel = $("ttsRateSelect");
+  if (ttsRateSel && window.BibleTTS) {
+    ttsRateSel.value = String(window.BibleTTS.getRate());
+    ttsRateSel.addEventListener("change", () => {
+      window.BibleTTS.setRate(Number(ttsRateSel.value));
+      const st = window.BibleTTS.getStatus();
+      if (st.tag === "bible-chapter" && st.state === "playing") {
+        // Restart from current verse so new rate applies immediately
+        const curEl = document.querySelector(".reader-verse-row.is-speaking");
+        const curV = curEl ? Number(curEl.dataset.verseNum) : 0;
+        const idx = state.currentVerses.findIndex((v) => v.num === curV);
+        startChapterSpeech(idx >= 0 ? idx : 0);
+      }
+    });
+  }
+
+  $("ttsPlayBtn")?.addEventListener("click", () => {
+    if (!window.BibleTTS) return;
+    const st = window.BibleTTS.getStatus();
+    if (st.tag === "bible-chapter" && st.state === "playing") {
+      window.BibleTTS.pause();
+    } else if (st.tag === "bible-chapter" && st.state === "paused") {
+      window.BibleTTS.resume();
+    } else {
+      startChapterSpeech(0);
+    }
+  });
+
+  $("ttsStopBtn")?.addEventListener("click", () => {
+    window.BibleTTS?.stop();
+  });
 
   $("toggleGlossaryBtn").addEventListener("click", () => {
     state.glossaryOn = !state.glossaryOn;

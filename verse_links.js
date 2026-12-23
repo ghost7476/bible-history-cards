@@ -285,6 +285,9 @@
     modalEl.hidden = true;
     activeReaderState = null;
     document.body.classList.remove("inapp-modal-open");
+    if (window.BibleTTS && window.BibleTTS.getStatus().tag === "modal-verse") {
+      window.BibleTTS.stop();
+    }
   }
 
   function openCustomModal({ badge, title, bodyHtml, footHtml }) {
@@ -408,7 +411,10 @@
         badge: `📖 聖經經文・${clean}`,
         title: fullTitle,
         bodyHtml: `
-          <div class="inapp-verse-version">和合本（1919 公版）</div>
+          <div class="inapp-verse-toprow">
+            <span class="inapp-verse-version">和合本（1919 公版）</span>
+            <button type="button" class="inapp-tts-mini-btn" id="modalSpeakVerseBtn">🔊 朗讀經文與導讀</button>
+          </div>
           <blockquote class="inapp-verse-quote">${formatVerseText(entry.text)}</blockquote>
           ${entry.plain ? `
             <div class="inapp-verse-plain">
@@ -420,6 +426,30 @@
         `,
         footHtml
       });
+
+      const speakBtn = document.getElementById("modalSpeakVerseBtn");
+      if (speakBtn && window.BibleTTS) {
+        speakBtn.addEventListener("click", () => {
+          const st = window.BibleTTS.getStatus();
+          if (st.tag === "modal-verse" && (st.state === "playing" || st.state === "paused")) {
+            window.BibleTTS.stop();
+            return;
+          }
+          const cleanVerse = String(entry.text || "").replace(/^\d+\s*/gm, "");
+          const speechParts = [
+            { id: "t", text: fullTitle },
+            { id: "v", text: cleanVerse }
+          ];
+          if (entry.plain) speechParts.push({ id: "p", text: `白話導讀：${entry.plain}` });
+          window.BibleTTS.speakSegments(speechParts, {
+            tag: "modal-verse",
+            onStateChange: (s) => {
+              if (!document.getElementById("modalSpeakVerseBtn")) return;
+              speakBtn.textContent = s === "playing" ? "⏹ 停止朗讀" : "🔊 朗讀經文與導讀";
+            }
+          });
+        });
+      }
 
       const btn = document.getElementById("openFullChapterBtn");
       if (btn && parsed) {

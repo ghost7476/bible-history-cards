@@ -375,9 +375,12 @@
               <span class="beginner-story-pill">🌱 新手導讀</span>
               <span class="beginner-story-title">30 秒白話看懂這段故事</span>
             </div>
-            <button type="button" class="beginner-story-toggle" id="toggleBeginnerStoryBtn" aria-expanded="${!storyCollapsed}">
-              ${storyCollapsed ? "展開白話導讀 ▾" : "收合 ▴"}
-            </button>
+            <div class="beginner-story-actions">
+              <button type="button" class="beginner-story-tts-btn" id="speakBeginnerStoryBtn" title="語音朗讀這段白話故事">🔊 聽故事</button>
+              <button type="button" class="beginner-story-toggle" id="toggleBeginnerStoryBtn" aria-expanded="${!storyCollapsed}">
+                ${storyCollapsed ? "展開白話導讀 ▾" : "收合 ▴"}
+              </button>
+            </div>
           </div>
           <div class="beginner-story-body">
             ${story.before ? `<p class="beginner-story-before"><strong>前情提要：</strong>${escapeHtml(story.before)}</p>` : ""}
@@ -518,6 +521,36 @@
     // Enhance inline person & glossary terms inside the active card
     if (window.BibleInlineHelper && window.BibleInlineHelper.enhanceElement) {
       window.BibleInlineHelper.enhanceElement(stageEl.querySelector("#activeStudyCard"), card.level);
+    }
+
+    // Stop any previous card story narration on re-render
+    if (window.BibleTTS && window.BibleTTS.getStatus().tag === "card-story") {
+      window.BibleTTS.stop();
+    }
+
+    // Beginner story TTS button
+    const speakStoryBtn = document.getElementById("speakBeginnerStoryBtn");
+    if (speakStoryBtn && story && window.BibleTTS) {
+      speakStoryBtn.addEventListener("click", () => {
+        const st = window.BibleTTS.getStatus();
+        if (st.tag === "card-story" && (st.state === "playing" || st.state === "paused")) {
+          window.BibleTTS.stop();
+          return;
+        }
+        const segments = [
+          { id: "title", text: card.title },
+          ...(story.before ? [{ id: "before", text: `前情提要：${story.before}` }] : []),
+          { id: "story", text: story.story },
+          ...(story.takeaway ? [{ id: "takeaway", text: `跟今天的關係：${story.takeaway}` }] : [])
+        ];
+        window.BibleTTS.speakSegments(segments, {
+          tag: "card-story",
+          onStateChange: (s) => {
+            if (!document.getElementById("speakBeginnerStoryBtn")) return;
+            speakStoryBtn.textContent = s === "playing" ? "⏹ 停止朗讀" : "🔊 聽故事";
+          }
+        });
+      });
     }
 
     // Beginner story collapse toggle
