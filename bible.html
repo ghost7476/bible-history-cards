@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>讀聖經（和合本全書）｜聖經歷史與神學心智圖</title>
+  <meta name="description" content="內建整本 66 卷繁體中文和合本聖經（1919 公版），支援自由選書、選章、前後翻章、書卷背景導讀與人物名詞點擊解釋。" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#7C4A2D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261221-101" />
+  <link rel="stylesheet" href="site_ux.css?v=20261223-2" />
+  <link rel="stylesheet" href="bible_reader.css?v=20261223-3" />
+</head>
+<body class="bible-reader-page">
+  <nav class="app-toolbar" aria-label="聖經閱讀器工具列">
+    <div class="toolbar-inner is-two-tier">
+      <div class="toolbar-row-top toolbar-nav-row">
+        <div class="page-nav-group nav-links-group" role="navigation" aria-label="頁面切換">
+          <a class="nav-link-btn home-link" href="index.html" title="回到首頁">🏠 首頁</a>
+          <a class="nav-link-btn active-page" href="bible.html">📖 讀聖經</a>
+          <a class="nav-link-btn" href="eras.html">🗺️ 時代主軸</a>
+          <a class="nav-link-btn" href="themes.html">✝️ 神學與宗教</a>
+          <a class="nav-link-btn" href="history.html">⚔️ 歷史現場</a>
+          <a class="nav-link-btn" href="study.html">🔎 啟導本</a>
+          <a class="nav-link-btn" href="apocrypha.html">📚 次經與偽經</a>
+          <a class="nav-link-btn" href="reference.html">📜 年表與速查</a>
+        </div>
+      </div>
+      <div class="toolbar-sub-row">
+        <div class="bible-selector-bar">
+          <button id="toggleCatalogBtn" class="bible-catalog-btn" type="button" aria-expanded="false">📚 選擇書卷與章節 ▾</button>
+          <select id="bookSelect" class="bible-select" aria-label="選擇聖經書卷"></select>
+          <select id="chapterSelect" class="bible-select bible-select-chap" aria-label="選擇章節"></select>
+        </div>
+        <div class="toolbar-actions">
+          <button id="toggleGlossaryBtn" class="tool-btn" type="button" title="開啟或關閉經文內的人物與名詞點擊解釋">💡 名詞標註：開</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="bible-shell">
+    <!-- 可展開的 66 卷書＋章節格狀目錄 -->
+    <section id="bibleCatalogPanel" class="bible-catalog-panel" hidden aria-label="聖經書卷與章節目錄">
+      <div class="bible-catalog-head">
+        <div class="bible-testament-tabs" role="tablist">
+          <button type="button" class="testament-tab active" data-testament="OT">舊約（39 卷）</button>
+          <button type="button" class="testament-tab" data-testament="NT">新約（27 卷）</button>
+          <button type="button" class="testament-tab" data-testament="BEGINNER">🌱 新手推薦必讀</button>
+        </div>
+        <button type="button" id="closeCatalogBtn" class="bible-catalog-close" aria-label="關閉目錄">✕ 收合</button>
+      </div>
+      <div id="catalogBooksArea" class="catalog-books-area"></div>
+      <div id="catalogChaptersArea" class="catalog-chapters-area"></div>
+    </section>
+
+    <!-- 新手快速推薦條 -->
+    <section class="bible-starter-strip" aria-label="初次讀聖經推薦章節">
+      <span class="starter-label">🌱 初次讀經推薦：</span>
+      <button type="button" class="starter-chip" data-jump="GEN/1">創世記 1 章（起初創造）</button>
+      <button type="button" class="starter-chip" data-jump="PSA/23">詩篇 23 篇（耶和華是我的牧者）</button>
+      <button type="button" class="starter-chip" data-jump="MRK/1">馬可福音 1 章（認識耶穌起點）</button>
+      <button type="button" class="starter-chip" data-jump="LUK/15">路加福音 15 章（浪子回頭）</button>
+      <button type="button" class="starter-chip" data-jump="JHN/3">約翰福音 3 章（神愛世人）</button>
+      <button type="button" class="starter-chip" data-jump="ROM/8">羅馬書 8 章（不變的愛）</button>
+    </section>
+
+    <!-- 閱讀主體 -->
+    <article class="bible-reader-card">
+      <header class="bible-reader-header">
+        <div>
+          <div id="readerBookMeta" class="bible-book-meta"></div>
+          <h1 id="readerTitle" class="bible-chapter-title">載入中...</h1>
+        </div>
+        <div class="bible-chap-actions">
+          <button id="prevChapTop" class="bible-nav-btn" type="button">← 上一章</button>
+          <button id="nextChapTop" class="bible-nav-btn" type="button">下一章 →</button>
+        </div>
+      </header>
+
+      <!-- 本卷書背景導讀（串接 66 卷啟導本資料） -->
+      <section id="bookGuideBanner" class="book-guide-banner is-collapsed" hidden></section>
+
+      <!-- 經文內文 -->
+      <section id="bibleVersesContainer" class="bible-verses-body" aria-live="polite"></section>
+
+      <footer class="bible-reader-footer">
+        <button id="prevChapBottom" class="bible-nav-btn" type="button">← 上一章</button>
+        <button id="openCatalogBottom" class="bible-nav-btn is-mid" type="button">📚 換一卷書 / 章節</button>
+        <button id="nextChapBottom" class="bible-nav-btn" type="button">下一章 →</button>
+      </footer>
+    </article>
+  </main>
+
+  <script src="data/verse_texts.js?v=20261223-2"></script>
+  <script src="data/people_atlas.js?v=20261223-2"></script>
+  <script src="data/glossary_db.js?v=20261223-2"></script>
+  <script src="data/book_guides_ot1.js?v=20261220-2"></script>
+  <script src="data/book_guides_ot2.js?v=20261220-2"></script>
+  <script src="data/book_guides_nt.js?v=20261220-2"></script>
+  <script src="verse_links.js?v=20261223-3"></script>
+  <script src="inline_glossary.js?v=20261223-2"></script>
+  <script src="bible_reader.js?v=20261223-3"></script>
+  <script src="site_ux.js?v=20261223-2"></script>
+</body>
+</html>

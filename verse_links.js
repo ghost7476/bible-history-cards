@@ -386,8 +386,12 @@
     const extUrl = buildUrl(clean, provider);
     const studyUrl = buildStudyUrl(clean);
 
+    const biblePageUrl = parsed
+      ? `bible.html#${parsed.book.usfm}/${parsed.chap}${parsed.verseStart ? `/${parsed.verseStart}` : ""}`
+      : "bible.html";
+
     const footHtml = `
-      <span class="inapp-foot-note">和合本（1919 公版）全書已內建；需要原文編號查考可開啟外部工具：</span>
+      <span class="inapp-foot-note"><a class="inapp-ext-link" href="${escapeHtml(biblePageUrl)}">📖 在完整聖經閱讀器開啟本章 →</a></span>
       <div class="inapp-foot-links">
         <a class="inapp-ext-link" href="${escapeHtml(studyUrl)}" target="_blank" rel="noopener noreferrer">原文編號對照 ↗</a>
         <a class="inapp-ext-link" href="${escapeHtml(extUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(PROVIDER_LABELS[provider])} ↗</a>
