@@ -73,9 +73,9 @@
     { usfm: "JAS", abbr: "雅", name: "雅各書", test: "NT", cat: "普通書信", chapters: 5 },
     { usfm: "1PE", abbr: "彼前", name: "彼得前書", test: "NT", cat: "普通書信", chapters: 5 },
     { usfm: "2PE", abbr: "彼後", name: "彼得後書", test: "NT", cat: "普通書信", chapters: 3 },
-    { usfm: "1JN", abbr: "約一", name: "約翰一書", test: "NT", cat: "普通書信", chapters: 5 },
-    { usfm: "2JN", abbr: "約二", name: "約翰二書", test: "NT", cat: "普通書信", chapters: 1 },
-    { usfm: "3JN", abbr: "約三", name: "約翰三書", test: "NT", cat: "普通書信", chapters: 1 },
+    { usfm: "1JN", abbr: "約壹", name: "約翰一書", test: "NT", cat: "普通書信", chapters: 5 },
+    { usfm: "2JN", abbr: "約貳", name: "約翰二書", test: "NT", cat: "普通書信", chapters: 1 },
+    { usfm: "3JN", abbr: "約參", name: "約翰三書", test: "NT", cat: "普通書信", chapters: 1 },
     { usfm: "JUD", abbr: "猶", name: "猶大書", test: "NT", cat: "普通書信", chapters: 1 },
     { usfm: "REV", abbr: "啟", name: "啟示錄", test: "NT", cat: "預言啟示", chapters: 22 }
   ];
