@@ -350,6 +350,43 @@
     const slotBarHtml = visual && vc && visual.slots ? vc.renderSlotBar(visual.slots) : "";
     const verseBadgesHtml =
       window.BibleVerseLinks && card.verses ? window.BibleVerseLinks.renderBadgeList(card.verses) : "";
+    const inlineScriptureHtml =
+      window.BibleVerseLinks && window.BibleVerseLinks.renderInlineScripturePreview
+        ? window.BibleVerseLinks.renderInlineScripturePreview(card.verses, card.id)
+        : "";
+
+    const story = window.BIBLE_BEGINNER_STORIES ? window.BIBLE_BEGINNER_STORIES[card.id] : null;
+    const storyExtraText = story ? `${story.before} ${story.story} ${story.takeaway}` : "";
+    const peopleBarHtml =
+      window.BibleInlineHelper && window.BibleInlineHelper.renderCardPeopleBar
+        ? window.BibleInlineHelper.renderCardPeopleBar(card, storyExtraText)
+        : "";
+
+    let storyCollapsed = false;
+    try {
+      storyCollapsed = localStorage.getItem("bible_beginner_story_collapsed_v1") === "1";
+    } catch {}
+
+    const beginnerStoryHtml = story
+      ? `
+        <section class="beginner-story-box${storyCollapsed ? " is-collapsed" : ""}" aria-label="30 秒白話故事導讀">
+          <div class="beginner-story-head">
+            <div class="beginner-story-title-group">
+              <span class="beginner-story-pill">🌱 新手導讀</span>
+              <span class="beginner-story-title">30 秒白話看懂這段故事</span>
+            </div>
+            <button type="button" class="beginner-story-toggle" id="toggleBeginnerStoryBtn" aria-expanded="${!storyCollapsed}">
+              ${storyCollapsed ? "展開白話導讀 ▾" : "收合 ▴"}
+            </button>
+          </div>
+          <div class="beginner-story-body">
+            ${story.before ? `<p class="beginner-story-before"><strong>前情提要：</strong>${escapeHtml(story.before)}</p>` : ""}
+            <p class="beginner-story-main">${escapeHtml(story.story)}</p>
+            ${story.takeaway ? `<p class="beginner-story-takeaway"><strong>✨ 跟今天的關係：</strong>${escapeHtml(story.takeaway)}</p>` : ""}
+          </div>
+        </section>
+      `
+      : "";
 
     const mindmapContentHtml = `
       <div class="mindmap-wrapper">
@@ -461,7 +498,10 @@
           <span class="core-text">${formatHighlight(card.core)}</span>
         </section>
 
+        ${beginnerStoryHtml}
+        ${peopleBarHtml}
         ${verseBadgesHtml}
+        ${inlineScriptureHtml}
         ${slotBarHtml}
 
         <div class="card-body">
@@ -474,6 +514,27 @@
         </footer>
       </article>
     `;
+
+    // Enhance inline person & glossary terms inside the active card
+    if (window.BibleInlineHelper && window.BibleInlineHelper.enhanceElement) {
+      window.BibleInlineHelper.enhanceElement(stageEl.querySelector("#activeStudyCard"), card.level);
+    }
+
+    // Beginner story collapse toggle
+    const storyToggleBtn = document.getElementById("toggleBeginnerStoryBtn");
+    if (storyToggleBtn) {
+      storyToggleBtn.addEventListener("click", () => {
+        const box = storyToggleBtn.closest(".beginner-story-box");
+        if (!box) return;
+        const collapsed = box.classList.toggle("is-collapsed");
+        storyToggleBtn.setAttribute("aria-expanded", String(!collapsed));
+        storyToggleBtn.textContent = collapsed ? "展開白話導讀 ▾" : "收合 ▴";
+        try {
+          localStorage.setItem("bible_beginner_story_collapsed_v1", collapsed ? "1" : "0");
+        } catch {}
+        requestAnimationFrame(drawConnectors);
+      });
+    }
 
     // Mobile branch accordion click support
     stageEl.querySelectorAll(".branch-head").forEach((head) => {

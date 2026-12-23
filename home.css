@@ -378,3 +378,19 @@ html.dark-mode .home-steps.is-new a::before {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* 首頁今日精選：人物小卡標籤與站內經文按鈕 */
+.home-feature-chips,
+.home-feature-verses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.home-feature-verses > span {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-sub);
+}
