@@ -15,11 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221-101" />
-  <link rel="stylesheet" href="site_ux.css?v=20261223-5" />
+  <link rel="stylesheet" href="styles.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261229-ux1" />
   <link rel="stylesheet" href="bible_reader.css?v=20261223-5" />
 </head>
 <body class="bible-reader-page">
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
   <nav class="app-toolbar" aria-label="聖經閱讀器工具列">
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
@@ -47,7 +48,7 @@
     </div>
   </nav>
 
-  <main class="bible-shell">
+  <main class="bible-shell" id="main-content">
     <!-- 可展開的 66 卷書＋章節格狀目錄 -->
     <section id="bibleCatalogPanel" class="bible-catalog-panel" hidden aria-label="聖經書卷與章節目錄">
       <div class="bible-catalog-head">
@@ -129,6 +130,6 @@
   <script src="verse_links.js?v=20261223-4"></script>
   <script src="inline_glossary.js?v=20261223-2"></script>
   <script src="bible_reader.js?v=20261223-4"></script>
-  <script src="site_ux.js?v=20261223-5"></script>
+  <script src="site_ux.js?v=20261229-ux1"></script>
 </body>
 </html>

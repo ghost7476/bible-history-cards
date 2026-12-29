@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221-101" />
-  <link rel="stylesheet" href="visuals.css?v=20261220-7" />
-  <link rel="stylesheet" href="site_ux.css?v=20261223-5" />
+  <link rel="stylesheet" href="styles.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="visuals.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261229-ux1" />
   <style>
     .scene-shell { max-width: 980px; margin: 18px auto 56px; padding: 0 16px; display: grid; gap: 18px; }
     .scene-card { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 16px; padding: 24px 26px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
@@ -58,6 +58,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#sceneStage">跳至主要內容</a>
   <nav class="app-toolbar" aria-label="歷史交會現場工具列">
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
@@ -97,14 +98,15 @@
     <span>💡 <strong>使用方式：</strong>點擊每段現場右側的 <strong>「！」驚嘆號</strong>，即可展開該轉折背後的神學、跨宗教與考古解析，並一鍵直達對應心智圖卡與 SVG 視覺圖表！</span>
   </div>
 
-  <main class="scene-shell" id="sceneStage"></main>
+  <main class="scene-shell" id="sceneStage">
+    <h1 class="sr-only">歷史與神學交會現場</h1></main>
 
   <script src="data/verse_texts.js?v=20261223-2"></script>
   <script src="tts_reader.js?v=20261223-4"></script>
   <script src="verse_links.js?v=20261223-4"></script>
   <script src="data/visuals_overlay.js?v=20261220-4"></script>
   <script src="data/history_scenes.js?v=20261220-4"></script>
-  <script src="site_ux.js?v=20261223-5"></script>
+  <script src="site_ux.js?v=20261229-ux1"></script>
   <script>
     (() => {
       const scenes = window.BIBLE_HISTORY_SCENES || [];
@@ -151,7 +153,7 @@
                     <div class="beat-stage">${esc(b.stage)}</div>
                     <div class="beat-quote">${esc(b.quote)}</div>
                   </div>
-                  <button class="bang-btn ${allExpanded ? "open" : ""}" type="button" aria-expanded="${allExpanded}" data-beat-toggle="${sc.id}-${idx}" title="展開或收合歷史神學解析">！</button>
+                  <button class="bang-btn ${allExpanded ? "open" : ""}" type="button" aria-expanded="${allExpanded}" data-beat-toggle="${sc.id}-${idx}" aria-label="展開或收合歷史神學解析" title="展開或收合歷史神學解析">！</button>
                 </div>
                 <div class="beat-insight ${allExpanded ? "open" : ""}" data-beat-panel="${sc.id}-${idx}">
                   <span class="insight-tag">${esc(b.insight.tag)}</span>

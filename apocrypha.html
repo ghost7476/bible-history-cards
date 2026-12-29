@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221-101" />
-  <link rel="stylesheet" href="visuals.css?v=20261220-10" />
-  <link rel="stylesheet" href="site_ux.css?v=20261223-5" />
+  <link rel="stylesheet" href="styles.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="visuals.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261229-ux1" />
   <style>
     .apo-shell { max-width: 1080px; margin: 18px auto 56px; padding: 0 16px; display: grid; gap: 18px; }
     .apo-panel { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 16px; padding: 20px 22px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
@@ -119,6 +119,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
   <nav class="app-toolbar" aria-label="次經與偽經工具列">
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
@@ -153,7 +154,8 @@
     <span>⚖️ <strong>正典邊界說明：</strong>本專區獨立於 66 卷聖經正典之外，深入解析<strong>天主教／東正教次經</strong>、<strong>兩約之間舊約偽經</strong>、<strong>後期諾斯底與新約偽經</strong>及<strong>使徒教父著作</strong>的歷史成書處境、核心內容與對神學／教會史的深遠影響。</span>
   </div>
 
-  <main class="apo-shell">
+  <main class="apo-shell" id="main-content">
+    <h1 class="sr-only">次經與偽經專區</h1>
     <!-- Section 1: 4-Category Boundary Overview -->
     <section class="apo-panel">
       <div class="apo-head">
@@ -197,7 +199,7 @@
   <script src="tts_reader.js?v=20261223-4"></script>
   <script src="verse_links.js?v=20261223-4"></script>
   <script src="data/apocrypha_db.js?v=20261220-15"></script>
-  <script src="site_ux.js?v=20261223-5"></script>
+  <script src="site_ux.js?v=20261229-ux1"></script>
   <script>
     (() => {
       const db = window.BIBLE_APOCRYPHA_DB || { timeline: [], categories: [], items: [] };

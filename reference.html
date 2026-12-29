@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221-101" />
-  <link rel="stylesheet" href="visuals.css?v=20261220-9" />
-  <link rel="stylesheet" href="site_ux.css?v=20261223-5" />
+  <link rel="stylesheet" href="styles.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="visuals.css?v=20261229-ux1" />
+  <link rel="stylesheet" href="site_ux.css?v=20261229-ux1" />
   <style>
     .ref-shell { max-width: 1180px; margin: 18px auto 48px; padding: 0 16px; }
     .ref-panel { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 16px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
@@ -135,6 +135,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
   <nav class="app-toolbar" aria-label="年表與速查工具列">
     <div class="toolbar-inner is-two-tier">
       <div class="toolbar-row-top toolbar-nav-row">
@@ -164,7 +165,8 @@
     </div>
   </nav>
 
-  <main class="ref-shell">
+  <main class="ref-shell" id="main-content">
+    <h1 class="sr-only">三軌年表、66 卷書與跨宗教速查工具箱</h1>
     <!-- Tab 1: Three-Track Timeline -->
     <section class="ref-panel ref-tab-pane active" data-ref-pane="timeline">
       <div class="ref-head">
@@ -349,7 +351,7 @@
   <script src="data/maps_and_genealogy.js?v=20261220-9"></script>
   <script src="data/people_atlas.js?v=20261220-16"></script>
   <script src="visuals.js?v=20261220-10"></script>
-  <script src="site_ux.js?v=20261223-5"></script>
+  <script src="site_ux.js?v=20261229-ux1"></script>
   <script>
     (() => {
       const db = window.BIBLE_REFERENCE_DB || {};
