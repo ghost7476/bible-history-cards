@@ -1,5 +1,7 @@
 # 聖經歷史、神學與跨宗教背景心智圖（Bible History & Theology Mindmap Cards）
 
+> 🤖 **製作聲明**：本專案由 AI 協助製作。
+
 本專案採用「**純靜態 HTML / CSS / JS ＋ 內聯 SVG 視覺化元件 ＋ 離線 PWA**」的**心智圖學習網站架構（Mindmap Learning Framework）**，建立一套兼具**歷史脈絡、神學深度與古代跨宗教對照**的聖經與相關歷史互動學習圖鑑。
 
 - **線上預覽（GitHub Pages）**：`https://vicatlas.cc/bible-history-cards/`
